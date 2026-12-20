@@ -533,6 +533,23 @@
   }
 }
 
+.fields__more {
+  margin-top: var(--space-3);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.fields__more a {
+  color: var(--wall);
+  text-decoration-color: rgb(156 46 37 / 0.4);
+  text-underline-offset: 0.2em;
+}
+
+.fields__more a:hover {
+  text-decoration-color: currentColor;
+}
+
 /* The team's statement of why, closing the section as a pull quote. */
 .about__mission {
   max-width: 32ch;
@@ -724,7 +741,7 @@
   list-style: none;
   padding: 0;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
   gap: var(--space-3);
 }
 
@@ -919,4 +936,10 @@
     align-items: center;
     column-gap: var(--space-6);
   }
+}
+
+.section-head__lead a {
+  color: inherit;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 0.2em;
 }

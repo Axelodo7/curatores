@@ -1,0 +1,167 @@
+/* ---------- Header ---------- */
+
+.sheets-hero {
+  padding-top: calc(var(--header-h) + clamp(2rem, 7vh, 5rem));
+  padding-bottom: var(--space-6);
+}
+
+.sheets-hero__title {
+  max-width: 14ch;
+  margin-top: var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.02;
+  text-shadow: 0 2px 24px rgb(40 10 6 / 0.35);
+}
+
+.sheets-hero__lead {
+  max-width: 46ch;
+  margin-top: var(--space-3);
+  font-size: var(--text-md);
+  line-height: 1.5;
+  color: var(--on-wall-muted);
+}
+
+/* ---------- One section per chapter ---------- */
+
+.sheets {
+  display: grid;
+  gap: var(--space-6);
+  padding-bottom: var(--space-7);
+}
+
+.sheets__head {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--space-3);
+  align-items: center;
+  margin-bottom: var(--space-3);
+}
+
+.sheets__num {
+  min-width: 4.5rem; /* the same width for I, II, III and IV, so the titles line up */
+  text-align: center;
+  font-family: var(--font-display);
+  font-size: 3.5rem;
+  line-height: 0.9;
+  color: var(--gold);
+}
+
+.sheets__kicker {
+  display: block;
+  margin-bottom: 0.3rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--on-wall-muted);
+}
+
+.sheets__title {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.05;
+}
+
+.sheets__link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--on-wall-muted);
+  text-decoration-color: var(--rule-wall);
+}
+
+.sheets__link:hover {
+  color: var(--plaster);
+}
+
+.sheets__list {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: var(--space-2);
+}
+
+/* ---------- A worksheet ---------- */
+
+.sheet {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem 1.25rem;
+  align-items: center;
+  padding: clamp(1.1rem, 0.8rem + 1vw, 1.6rem);
+  border: 1px solid rgb(246 236 220 / 0.08);
+  border-radius: var(--r-lg);
+  background: linear-gradient(180deg, var(--night-2), var(--night));
+  box-shadow: var(--highlight), var(--shadow-sm);
+}
+
+@media (min-width: 40rem) {
+  .sheet {
+    grid-template-columns: auto 1fr auto;
+  }
+}
+
+.sheet__icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: rgb(227 176 75 / 0.14);
+  color: var(--gold);
+}
+
+.sheet__icon .icon {
+  width: 1.4rem;
+  height: 1.4rem;
+}
+
+.sheet__title {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 400;
+}
+
+.sheet__desc {
+  margin-top: 0.2rem;
+  color: var(--on-night-muted);
+}
+
+.sheet__meta {
+  margin-top: 0.3rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--on-night-muted);
+}
+
+.sheet__download .icon {
+  width: 1rem;
+  height: 1rem;
+}
+
+@media (max-width: 39.99rem) {
+  .sheet__download,
+  .sheet > .tag {
+    grid-column: 1 / -1;
+    justify-self: start;
+  }
+}
+
+/* Not written yet: an unpainted outline, like the chapters still in preparation. */
+.sheet--soon {
+  border: 1px dashed rgb(246 236 220 / 0.32);
+  background: rgb(33 17 16 / 0.22);
+  box-shadow: none;
+}
+
+.sheet--soon .sheet__icon {
+  background: rgb(246 236 220 / 0.08);
+  color: var(--on-wall-muted);
+}
+
+.sheet--soon .sheet__desc {
+  color: var(--on-wall-muted);
+}

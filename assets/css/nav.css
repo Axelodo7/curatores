@@ -1,0 +1,524 @@
+/* Site header: the logo, the main links with the Capitula and Explore dropdowns, and the mobile menu. */
+
+/* ---------- Header ---------- */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 40;
+  border-bottom: 1px solid transparent;
+  view-transition-name: site-header;
+  transition:
+    background-color 0.4s,
+    border-color 0.4s,
+    box-shadow 0.4s,
+    transform 0.5s var(--ease-out);
+}
+
+.site-header.is-scrolled,
+.menu-open .site-header {
+  background-color: rgb(33 17 16 / 0.86);
+  border-bottom-color: var(--rule-night);
+  box-shadow: 0 10px 30px -18px rgb(10 3 2 / 0.8);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(14px) saturate(140%);
+}
+
+.site-header.is-hidden {
+  transform: translateY(-100%);
+}
+
+.site-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  height: var(--header-h);
+}
+
+.brand {
+  display: block;
+  border-radius: var(--r-sm);
+  transition:
+    opacity 0.5s var(--ease-out),
+    translate 0.5s var(--ease-out),
+    filter 0.3s;
+}
+
+.brand__logo {
+  width: auto;
+  height: 44px;
+  filter: drop-shadow(0 4px 6px rgb(20 6 4 / 0.35));
+}
+
+.brand:hover {
+  filter: brightness(1.08);
+}
+
+/* On the home page the header logo waits until the big hero scroll has gone by. */
+.site-header--home:not(.show-brand) .brand {
+  opacity: 0;
+  translate: 0 -0.5rem;
+  pointer-events: none;
+}
+
+.menu-open .site-header--home .brand {
+  opacity: 1;
+  translate: 0 0;
+  pointer-events: auto;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.site-nav__link {
+  position: relative;
+  padding-block: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-decoration: none;
+  color: var(--on-wall-muted);
+  transition: color 0.25s;
+}
+
+.site-nav__link:hover,
+.site-nav__link[aria-current="page"] {
+  color: var(--plaster);
+}
+
+.site-nav__link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  translate: -50% 0;
+  scale: 0;
+  transition: scale 0.3s var(--ease-spring);
+}
+
+.site-nav__link:hover::after,
+.site-nav__link[aria-current="page"]::after {
+  scale: 1;
+}
+
+/* ---------- Dropdowns in the header (Capitula, Explore) ---------- */
+
+.nav-drop {
+  position: relative;
+}
+
+.nav-drop__toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+
+.nav-drop__chevron {
+  width: 0.95rem;
+  height: 0.95rem;
+  opacity: 0.75;
+  transition: rotate 0.3s var(--ease-out);
+}
+
+.nav-drop.is-open .nav-drop__chevron {
+  rotate: 180deg;
+}
+
+.nav-drop.is-open .nav-drop__toggle,
+.nav-drop__toggle[data-here] {
+  color: var(--plaster);
+}
+
+.nav-drop__toggle[data-here]::after {
+  scale: 1;
+}
+
+.nav-drop__panel {
+  position: absolute;
+  top: calc(100% + 0.85rem);
+  left: -1.1rem;
+  z-index: 2;
+  width: max-content;
+  max-width: min(25rem, calc(100vw - 2rem));
+  padding: 0.6rem;
+  background: linear-gradient(180deg, var(--night-2), var(--night));
+  border: 1px solid rgb(227 176 75 / 0.28);
+  border-radius: var(--r-md);
+  box-shadow: var(--highlight), var(--shadow-lg);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  translate: 0 -0.4rem;
+  transition:
+    opacity 0.2s var(--ease-out),
+    translate 0.25s var(--ease-out),
+    visibility 0s linear 0.25s;
+}
+
+/* A bridge over the gap, so the pointer can travel from the tab to the panel. */
+.nav-drop__panel::before {
+  content: "";
+  position: absolute;
+  inset: -0.9rem 0 100%;
+}
+
+.nav-drop.is-open .nav-drop__panel,
+html:not(.js) .nav-drop:hover .nav-drop__panel,
+html:not(.js) .nav-drop:focus-within .nav-drop__panel {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+  translate: 0 0;
+  transition:
+    opacity 0.2s var(--ease-out),
+    translate 0.25s var(--ease-out),
+    visibility 0s;
+}
+
+.nav-drop__list,
+.nav-drop__fields {
+  list-style: none;
+  padding: 0;
+}
+
+.nav-drop__link {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.6rem 0.8rem;
+  border-radius: var(--r-sm);
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+
+.nav-drop__link:hover,
+.nav-drop__link:focus-visible {
+  background: rgb(246 236 220 / 0.06);
+}
+
+.nav-drop__link[aria-current="page"] {
+  background: rgb(227 176 75 / 0.12);
+}
+
+.nav-drop__num {
+  flex: none;
+  width: 2.6rem;
+  font-family: var(--font-display);
+  font-size: 1.45rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--gold);
+}
+
+.nav-drop__icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 12px;
+  background: linear-gradient(180deg, var(--gold-bright), var(--gold));
+  color: var(--night);
+}
+
+.nav-drop__icon .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.nav-drop__text {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.nav-drop__label {
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--on-night-muted);
+}
+
+.nav-drop__desc {
+  font-family: var(--font-text);
+  font-size: 1.125rem;
+  line-height: 1.25;
+  color: var(--plaster);
+}
+
+.nav-drop--explore .nav-drop__label {
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--plaster);
+}
+
+.nav-drop--explore .nav-drop__desc {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--on-night-muted);
+}
+
+.nav-drop__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.25rem;
+  margin-top: 0.4rem;
+  padding-top: 0.5rem;
+  border-top: 1px solid var(--rule-night);
+}
+
+.nav-drop__fields a {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: var(--r-sm);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--on-night-muted);
+  text-decoration: none;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.nav-drop__fields a:hover,
+.nav-drop__fields a:focus-visible {
+  background: rgb(246 236 220 / 0.06);
+  color: var(--plaster);
+}
+
+.nav-drop__fields .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--gold);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-drop__panel,
+  .nav-drop.is-open .nav-drop__panel {
+    translate: 0 0;
+  }
+}
+
+.menu-button {
+  display: none;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 44px;
+  padding: 0 0.9rem;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid var(--rule-wall);
+  border-radius: var(--r-pill);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.menu-button__icon {
+  position: relative;
+  width: 18px;
+  height: 8px;
+  border-block: 1.5px solid currentColor;
+  transition: border-color 0.3s;
+}
+
+.menu-button__icon::before,
+.menu-button__icon::after {
+  content: "";
+  position: absolute;
+  inset: 2.5px 0 auto;
+  height: 1.5px;
+  background: currentColor;
+  scale: 1 0;
+  transition: rotate 0.35s var(--ease-out), scale 0.2s;
+}
+
+.menu-open .menu-button__icon {
+  border-color: transparent;
+}
+
+.menu-open .menu-button__icon::before {
+  scale: 1 1;
+  rotate: 45deg;
+}
+
+.menu-open .menu-button__icon::after {
+  scale: 1 1;
+  rotate: -45deg;
+}
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 39;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--header-h) + var(--space-4)) var(--gutter) var(--space-4);
+  background: var(--night);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 0.35s var(--ease-out);
+}
+
+.menu.is-open {
+  opacity: 1;
+}
+
+.menu__list {
+  list-style: none;
+  padding: 0;
+}
+
+.menu__list a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule-night);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  line-height: 1.15;
+  text-decoration: none;
+}
+
+.menu__list .icon {
+  width: 1.5rem;
+  height: 1.5rem;
+  color: var(--gold);
+}
+
+.menu__list li {
+  opacity: 0;
+  translate: 0 1rem;
+  transition:
+    opacity 0.5s var(--ease-out),
+    translate 0.6s var(--ease-out);
+  transition-delay: calc(var(--i, 0) * 60ms + 80ms);
+}
+
+.menu.is-open .menu__list li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+/* Capitula and Explore open in place inside the mobile menu. */
+.menu__drop summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 0.7rem;
+  border-bottom: 1px solid var(--rule-night);
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 8vw, 2.6rem);
+  line-height: 1.15;
+  list-style: none;
+  cursor: pointer;
+}
+
+.menu__drop summary::-webkit-details-marker {
+  display: none;
+}
+
+.menu__drop summary .icon {
+  transition: rotate 0.3s var(--ease-out);
+}
+
+.menu__drop[open] summary .icon {
+  rotate: 180deg;
+}
+
+.menu__list .menu__sub {
+  list-style: none;
+  padding: 0.4rem 0 0.8rem;
+  border-bottom: 1px solid var(--rule-night);
+}
+
+.menu__list .menu__sub li {
+  opacity: 1;
+  translate: 0 0;
+}
+
+.menu__list .menu__sub a {
+  justify-content: flex-start;
+  gap: 0.9rem;
+  padding-block: 0.55rem;
+  border-bottom: 0;
+  font-family: var(--font-text);
+  font-size: var(--text-md);
+  line-height: 1.25;
+  color: var(--on-night-muted);
+}
+
+.menu__list .menu__sub a[aria-current="page"] {
+  color: var(--plaster);
+}
+
+.menu__sub-num {
+  flex: none;
+  width: 2.25rem;
+  font-family: var(--font-display);
+  color: var(--gold);
+}
+
+.menu__list .menu__sub .icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  margin-inline: 0.5rem;
+}
+
+.menu__note {
+  font-size: var(--text-sm);
+  color: var(--on-night-muted);
+}
+
+.menu__note [lang="la"] {
+  display: block;
+  font-size: var(--text-md);
+  font-style: italic;
+  color: var(--plaster);
+}
+
+html.menu-open {
+  overflow: hidden;
+}
+
+/* Eight links need about 800px beside the logo; below that the menu button takes over. */
+@media (max-width: 66rem) {
+  .site-nav {
+    display: none;
+  }
+
+  .menu-button {
+    display: inline-flex;
+  }
+}
+
+/* The signed-in username in the header (account.js fills it in). */
+.site-nav__user {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--plaster);
+}
+
+.site-nav__user .icon {
+  width: 1rem;
+  height: 1rem;
+  color: var(--gold);
+}

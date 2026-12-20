@@ -1,4 +1,4 @@
-/* Lesson page: reading progress, contents scrollspy, and tabbed explorers (cases, etymology). */
+/* Lesson pages: reading progress, contents scrollspy, and read-to-the-end part tracking. */
 (function () {
   'use strict';
 
@@ -53,99 +53,30 @@
   }
 
   /*
-    Tabs with arrow-key support. Options read from the root element:
-    data-track="<part>"   marks that chapter part done once every tab has been viewed
-    [data-tab-indicator]  a sliding highlight placed under the selected tab
-    [data-case-form]      items highlighted in step with the selected tab
+    data-track-read="<part>" marks that chapter part done once the reader has scrolled to
+    the end of the element (a lesson, an endings chart).
   */
-  function initTabs(root) {
-    var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
-    var list = tabs[0].parentElement;
-    var panels = tabs.map(function (tab) { return document.getElementById(tab.getAttribute('aria-controls')); });
-    var indicator = root.querySelector('[data-tab-indicator]');
-    var forms = root.querySelectorAll('[data-case-form]');
-    var track = root.getAttribute('data-track');
-    var viewed = new Set();
-    var selected = 0;
-
-    panels.forEach(function (panel) {
-      panel.querySelectorAll('.root').forEach(function (item, i) {
-        item.style.setProperty('--i', String(i));
+  function initReadTracking() {
+    var items = document.querySelectorAll('[data-track-read]');
+    if (!items.length || !('IntersectionObserver' in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        observer.unobserve(entry.target);
+        if (window.CuratoresProgress) window.CuratoresProgress.markPart(entry.target.getAttribute('data-part'));
       });
     });
-
-    function placeIndicator() {
-      if (!indicator) return;
-      var tab = tabs[selected];
-      indicator.style.setProperty('--x', tab.offsetLeft + 'px');
-      indicator.style.setProperty('--w', tab.offsetWidth + 'px');
-    }
-
-    function noteViewed(i) {
-      viewed.add(i);
-      if (track && viewed.size === tabs.length && window.CuratoresProgress) {
-        window.CuratoresProgress.markPart(track);
-      }
-    }
-
-    function select(next, options) {
-      selected = next;
-      tabs.forEach(function (tab, i) {
-        var on = i === next;
-        tab.setAttribute('aria-selected', String(on));
-        tab.tabIndex = on ? 0 : -1;
-        panels[i].hidden = !on;
-      });
-      forms.forEach(function (form, i) { form.classList.toggle('is-current', i === next); });
-      placeIndicator();
-      if (options.animate) {
-        var panel = panels[next];
-        panel.classList.remove('is-entering');
-        void panel.offsetWidth; // restart the entrance animation
-        panel.classList.add('is-entering');
-      }
-      if (options.focus) tabs[next].focus();
-      if (list.scrollWidth > list.clientWidth) {
-        var tab = tabs[next];
-        list.scrollTo({ left: tab.offsetLeft - list.clientWidth / 2 + tab.offsetWidth / 2, behavior: 'smooth' });
-      }
-      if (options.count) noteViewed(next);
-    }
-
-    tabs.forEach(function (tab, i) {
-      tab.addEventListener('click', function () {
-        select(i, { animate: true, focus: false, count: true });
-      });
-      tab.addEventListener('keydown', function (event) {
-        var last = tabs.length - 1;
-        var target = null;
-        if (event.key === 'ArrowRight' || event.key === 'ArrowDown') target = i === last ? 0 : i + 1;
-        if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') target = i === 0 ? last : i - 1;
-        if (event.key === 'Home') target = 0;
-        if (event.key === 'End') target = last;
-        if (target === null) return;
-        event.preventDefault();
-        select(target, { animate: true, focus: true, count: true });
-      });
+    items.forEach(function (item) {
+      var end = document.createElement('span');
+      end.className = 'track-end';
+      end.setAttribute('aria-hidden', 'true');
+      end.setAttribute('data-part', item.getAttribute('data-track-read'));
+      item.appendChild(end);
+      observer.observe(end);
     });
-
-    window.addEventListener('resize', placeIndicator);
-    document.fonts.ready.then(placeIndicator);
-    select(0, { animate: false, focus: false, count: false });
-
-    // The first tab counts as viewed once the explorer is actually on screen.
-    if ('IntersectionObserver' in window) {
-      var seen = new IntersectionObserver(function (entries) {
-        if (!entries[0].isIntersecting) return;
-        noteViewed(selected);
-        placeIndicator();
-        seen.disconnect();
-      }, { threshold: 0.3 });
-      seen.observe(root);
-    }
   }
 
   initReadingProgress();
   initScrollSpy();
-  document.querySelectorAll('[data-tabs]').forEach(initTabs);
+  initReadTracking();
 })();

@@ -9,13 +9,13 @@
     { en: ['', 'ocul', 'ar'], la: ['', 'ocul', 'us'], word: 'oculus', gloss: 'eye', tag: 'Etymology · Medicine' },
     { en: ['', 'manu', 'al'], la: ['', 'manu', 's'], word: 'manus', gloss: 'hand', tag: 'Etymology · Medicine' },
     { en: ['', 'cerebr', 'al'], la: ['', 'cerebr', 'um'], word: 'cerebrum', gloss: 'brain', tag: 'Etymology · Medicine' },
-    { en: ['', 'mater', 'nal'], la: ['', 'mater', ''], word: 'mater', gloss: 'mother', tag: 'Vocabulary · Nouns' },
-    { en: ['', 'puer', 'ile'], la: ['', 'puer', ''], word: 'puer', gloss: 'boy', tag: 'Vocabulary · Nouns' },
-    { en: ['', 'irat', 'e'], la: ['', 'irat', 'us'], word: 'iratus', gloss: 'angry', tag: 'Vocabulary · Adjectives' },
-    { en: ['', 'aud', 'ience'], la: ['', 'aud', 'it'], word: 'audit', gloss: 'hears', tag: 'Vocabulary · Verbs' },
-    { en: ['', 'vid', 'eo'], la: ['', 'vid', 'et'], word: 'videt', gloss: 'sees', tag: 'Vocabulary · Verbs' },
-    { en: ['', 'dormit', 'ory'], la: ['', 'dormit', ''], word: 'dormit', gloss: 'sleeps', tag: 'Vocabulary · Verbs' },
-    { en: ['ad', 'ven', 't'], la: ['', 'ven', 'it'], word: 'venit', gloss: 'comes', tag: 'Vocabulary · Verbs' }
+    { en: ['', 'femin', 'ine'], la: ['', 'femin', 'a'], word: 'femina', gloss: 'woman', tag: 'Capitulum I · Nouns' },
+    { en: ['', 'puer', 'ile'], la: ['', 'puer', ''], word: 'puer', gloss: 'boy', tag: 'Capitulum I · Nouns' },
+    { en: ['', 'irat', 'e'], la: ['', 'irat', 'us'], word: 'iratus', gloss: 'angry', tag: 'Capitulum I · Adjectives' },
+    { en: ['', 'aud', 'ience'], la: ['', 'aud', 'it'], word: 'audit', gloss: 'hears', tag: 'Capitulum II · Verbs' },
+    { en: ['', 'vid', 'eo'], la: ['', 'vid', 'et'], word: 'videt', gloss: 'sees', tag: 'Capitulum II · Verbs' },
+    { en: ['', 'dormit', 'ory'], la: ['', 'dormit', ''], word: 'dormit', gloss: 'sleeps', tag: 'Capitulum II · Verbs' },
+    { en: ['ad', 'ven', 't'], la: ['', 'ven', 'it'], word: 'venit', gloss: 'comes', tag: 'Capitulum II · Verbs' }
   ]);
 
   var HOLD_MS = 3800;

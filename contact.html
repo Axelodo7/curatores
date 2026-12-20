@@ -13,10 +13,15 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
   <link rel="stylesheet" href="assets/css/contact.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <script>document.documentElement.className = 'js';</script>
   <script src="assets/js/site.js" defer></script>
+  <script src="assets/js/progress.js" defer></script>
+  <script src="assets/js/account-rules.js" defer></script>
+  <script src="assets/js/supabase-config.js" defer></script>
+  <script src="assets/js/account.js" defer></script>
   <script src="assets/js/form-rules.js" defer></script>
   <script src="assets/js/contact.js" defer></script>
   <script>
@@ -34,12 +39,18 @@
   <symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></symbol>
   <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335"/> <path d="m9 11 3 3L22 4"/></symbol>
+  <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></symbol>
   <symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956"/> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/> <path d="m6.18 5.276 3.1 3.899"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/> <circle cx="12" cy="12" r="10"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></symbol>
   <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
   <symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
   <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/> <path d="M14 18v-7"/> <path d="M18 18v-7"/> <path d="M3 22h18"/> <path d="M6 18v-7"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5"/> <path d="M15 12H3"/> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/> <rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
   <symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/> <rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
@@ -49,6 +60,8 @@
   <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/> <path d="M8 3H3v5"/> <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/> <path d="m15 9 6-6"/></symbol>
   <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/> <path d="M5 21h14"/></symbol>
   <symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <circle cx="12" cy="12" r="6"/> <circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/> <circle cx="12" cy="7" r="4"/></symbol>
 </svg>
 <!-- SPRITE:end -->
   <a class="skip-link" href="#main">Skip to content</a>
@@ -58,14 +71,44 @@
       <a class="brand" href="index.html">
         <img class="brand__logo" src="assets/img/logo.webp" srcset="assets/img/logo.webp 1x, assets/img/logo@2x.webp 2x" width="431" height="158" alt="Curatores, home">
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a class="site-nav__link" href="index.html#course">Course</a>
-        <a class="site-nav__link" href="capitulum-1.html">Capitulum I</a>
-        <a class="site-nav__link" href="capitulum-2.html">Capitulum II</a>
-        <a class="site-nav__link" href="index.html#about">About</a>
-        <a class="site-nav__link" href="team.html">The Team</a>
-        <a class="btn btn--primary btn--sm" href="contact.html" aria-current="page">Join Curatores</a>
-      </nav>
+      <!-- NAV:start -->
+<nav class="site-nav" aria-label="Main">
+  <a class="site-nav__link" href="index.html#course">Course</a>
+  <div class="nav-drop nav-drop--capitula" data-nav-drop>
+    <button class="site-nav__link nav-drop__toggle" type="button" aria-expanded="false" aria-controls="nav-capitula" data-nav-drop-toggle>Capitula<svg class="icon nav-drop__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+    <div class="nav-drop__panel" id="nav-capitula">
+      <ul class="nav-drop__list">
+        <li><a class="nav-drop__link" href="capitulum-1.html"><span class="nav-drop__num" aria-hidden="true">I</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum I</span><span class="nav-drop__desc">Introduction and the Nominative Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-2.html"><span class="nav-drop__num" aria-hidden="true">II</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum II</span><span class="nav-drop__desc">The Accusative Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-3.html"><span class="nav-drop__num" aria-hidden="true">III</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum III</span><span class="nav-drop__desc">The Genitive Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-4.html"><span class="nav-drop__num" aria-hidden="true">IV</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum IV</span><span class="nav-drop__desc">The Ablative Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-5.html"><span class="nav-drop__num" aria-hidden="true">V</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum V</span><span class="nav-drop__desc">The Dative Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-6.html"><span class="nav-drop__num" aria-hidden="true">VI</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum VI</span><span class="nav-drop__desc">Question Words</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nav-drop nav-drop--explore" data-nav-drop>
+    <button class="site-nav__link nav-drop__toggle" type="button" aria-expanded="false" aria-controls="nav-explore" data-nav-drop-toggle>Explore<svg class="icon nav-drop__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+    <div class="nav-drop__panel" id="nav-explore">
+      <ul class="nav-drop__list">
+        <li><a class="nav-drop__link" href="etymology.html"><span class="nav-drop__icon"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></span><span class="nav-drop__text"><span class="nav-drop__label">Etymology</span><span class="nav-drop__desc">Latin at work in English, field by field</span></span></a></li>
+      </ul>
+      <ul class="nav-drop__fields" aria-label="Etymology by field">
+        <li><a href="etymology.html#medicine"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg>Medicine</a></li>
+        <li><a href="etymology.html#law"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>Law</a></li>
+        <li><a href="etymology.html#architecture"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg>Architecture</a></li>
+        <li><a href="etymology.html#paleontology"><svg class="icon" aria-hidden="true"><use href="#i-bone"/></svg>Paleontology</a></li>
+      </ul>
+    </div>
+  </div>
+  <a class="site-nav__link" href="worksheets.html">Worksheets</a>
+  <a class="site-nav__link" href="index.html#about">About</a>
+  <a class="site-nav__link" href="team.html">The Team</a>
+  <a class="site-nav__link" href="account.html" data-account-login>Log in</a>
+  <a class="site-nav__link site-nav__user" href="account.html" data-account-user hidden><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span data-account-name></span></a>
+  <a class="btn btn--primary btn--sm" href="account.html#create" data-account-join>Join Curatores</a>
+</nav>
+<!-- NAV:end -->
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>
         <span class="menu-button__label">Menu</span>
         <span class="menu-button__icon" aria-hidden="true"></span>
@@ -74,23 +117,47 @@
   </header>
 
   <div class="menu" id="menu" data-menu hidden>
-    <nav aria-label="Menu">
-      <ol class="menu__list">
-        <li style="--i:0"><a href="index.html#course">Course <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:1"><a href="capitulum-1.html">Capitulum I <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:2"><a href="capitulum-2.html">Capitulum II <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:3"><a href="index.html#about">About <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:4"><a href="team.html">The Team <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:5"><a href="contact.html" aria-current="page">Join Curatores <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-      </ol>
-    </nav>
+    <!-- MENU:start -->
+<nav aria-label="Menu">
+  <ol class="menu__list">
+    <li style="--i:0"><a href="index.html#course">Course <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:1" class="menu__group"><details class="menu__drop">
+      <summary>Capitula <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+      <ul class="menu__sub menu__sub--capitula">
+        <li><a href="capitulum-1.html"><span class="menu__sub-num" aria-hidden="true">I</span><span><span class="sr-only">Capitulum I: </span>Introduction and the Nominative Case</span></a></li>
+        <li><a href="capitulum-2.html"><span class="menu__sub-num" aria-hidden="true">II</span><span><span class="sr-only">Capitulum II: </span>The Accusative Case</span></a></li>
+        <li><a href="capitulum-3.html"><span class="menu__sub-num" aria-hidden="true">III</span><span><span class="sr-only">Capitulum III: </span>The Genitive Case</span></a></li>
+        <li><a href="capitulum-4.html"><span class="menu__sub-num" aria-hidden="true">IV</span><span><span class="sr-only">Capitulum IV: </span>The Ablative Case</span></a></li>
+        <li><a href="capitulum-5.html"><span class="menu__sub-num" aria-hidden="true">V</span><span><span class="sr-only">Capitulum V: </span>The Dative Case</span></a></li>
+        <li><a href="capitulum-6.html"><span class="menu__sub-num" aria-hidden="true">VI</span><span><span class="sr-only">Capitulum VI: </span>Question Words</span></a></li>
+      </ul>
+    </details></li>
+    <li style="--i:2" class="menu__group"><details class="menu__drop">
+      <summary>Explore <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+      <ul class="menu__sub menu__sub--explore">
+        <li><a href="etymology.html"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><span>Etymology</span></a></li>
+        <li><a href="etymology.html#medicine"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg><span>Medicine</span></a></li>
+        <li><a href="etymology.html#law"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><span>Law</span></a></li>
+        <li><a href="etymology.html#architecture"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg><span>Architecture</span></a></li>
+        <li><a href="etymology.html#paleontology"><svg class="icon" aria-hidden="true"><use href="#i-bone"/></svg><span>Paleontology</span></a></li>
+      </ul>
+    </details></li>
+    <li style="--i:3"><a href="worksheets.html">Worksheets <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:4"><a href="index.html#about">About <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:5"><a href="team.html">The Team <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:6" data-account-login><a href="account.html">Log in <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:7" data-account-user hidden><a href="account.html">Your account · <span data-account-name></span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:8" data-account-join><a href="account.html#create">Join Curatores <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+  </ol>
+</nav>
+<!-- MENU:end -->
     <p class="menu__note"><span lang="la">Disce, et lingua vivet.</span> Learn, and the language will live.</p>
   </div>
 
   <main id="main" class="contact">
     <div class="container contact__grid">
       <div class="contact__intro">
-        <p class="eyebrow" data-load style="--d:0">Join Curatores</p>
+        <p class="eyebrow" data-load style="--d:0">Private consultation</p>
         <h1 class="contact__title" data-split>Request a private consultation</h1>
         <p class="contact__lead" data-load style="--d:450">Fill in the form and a dedicated advisor will connect with you to discuss how our programs can advance your educational goals.</p>
 
@@ -185,11 +252,22 @@
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <div>
+        <p class="footer-nav__title">Capitula</p>
+        <ul>
+          <li><a href="capitulum-1.html">Capitulum I</a></li>
+          <li><a href="capitulum-2.html">Capitulum II</a></li>
+          <li><a href="capitulum-3.html">Capitulum III</a></li>
+          <li><a href="capitulum-4.html">Capitulum IV</a></li>
+          <li><a href="capitulum-5.html">Capitulum V</a></li>
+          <li><a href="capitulum-6.html">Capitulum VI</a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer-nav__title">Learn</p>
         <ul>
           <li><a href="index.html#course">Course</a></li>
-          <li><a href="capitulum-1.html">Capitulum I</a></li>
-          <li><a href="capitulum-2.html">Capitulum II</a></li>
+          <li><a href="etymology.html">Etymology</a></li>
+          <li><a href="worksheets.html">Worksheets</a></li>
         </ul>
       </div>
       <div>
@@ -198,7 +276,7 @@
           <li><a href="index.html#about">About</a></li>
           <li><a href="team.html">The Team</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="contact.html">Join Curatores</a></li>
+          <li><a href="account.html#create">Join Curatores</a></li>
         </ul>
       </div>
     </nav>

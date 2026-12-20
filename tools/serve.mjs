@@ -1,6 +1,7 @@
 // Minimal static server for local preview: node tools/serve.mjs [port]
 // Text files are gzipped, as any static host would, so speed checks are realistic.
-// /api/consultation runs the real Vercel function; set RESEND_API_KEY to send for real.
+// /api/consultation and /api/login run the real Vercel functions; set RESEND_API_KEY to send
+// email for real, and SUPABASE_URL, SUPABASE_ANON_KEY and SUPABASE_SERVICE_ROLE_KEY to sign in.
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
@@ -11,7 +12,7 @@ import { gzipSync } from 'node:zlib';
 const require = createRequire(import.meta.url);
 const ROOT = resolve(fileURLToPath(new URL('..', import.meta.url)));
 const PORT = Number(process.argv[2] || process.env.PORT || 4190);
-const FUNCTIONS = { '/api/consultation': require('../api/consultation.js') };
+const FUNCTIONS = { '/api/consultation': require('../api/consultation.js'), '/api/login': require('../api/login.js') };
 const TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',

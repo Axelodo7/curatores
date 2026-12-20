@@ -86,7 +86,9 @@ test('requests from other websites are refused; the domain, previews and local d
   assert.equal((await call(handler, request({ headers: { origin: 'https://ivcuratores.org.evil.example' } }))).statusCode, 403);
   assert.equal((await call(handler, request({ headers: { origin: 'https://ivcuratores.org' } }))).statusCode, 200);
   assert.equal((await call(handler, request({ headers: { origin: 'https://www.ivcuratores.org' } }))).statusCode, 200);
-  assert.equal((await call(handler, request({ headers: { origin: 'https://curatores-abc123-team.vercel.app' } }))).statusCode, 200);
+  assert.equal((await call(handler, request({ headers: { origin: 'https://curatores-abc123xyz-ayyan-zeeshan-s-projects.vercel.app' } }))).statusCode, 200);
+  // anyone can register another curatores-*.vercel.app name, so only this project's previews count
+  assert.equal((await call(handler, request({ headers: { origin: 'https://curatores-evil.vercel.app' } }))).statusCode, 403);
   assert.equal((await call(handler, request({ headers: { origin: 'http://127.0.0.1:4190' } }))).statusCode, 200);
 });
 

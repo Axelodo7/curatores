@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Capitulum I: Fundamentals · Curatores</title>
-  <meta name="description" content="Your first Latin words on flashcards, the seven cases, where the words still live in English, and a fifteen-question quiz.">
+  <title>Capitulum I: Introduction and the Nominative Case · Curatores</title>
+  <meta name="description" content="Capitulum I of the Curatores Latin course: greetings, eighteen first words, the three traits of a noun, the nominative case, adjectives, the nominative endings chart and a ten-question quiz.">
   <meta name="theme-color" content="#9c2e25">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="assets/fonts/marcellus-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -13,23 +13,28 @@
   <link rel="stylesheet" href="assets/css/tokens.css">
   <link rel="stylesheet" href="assets/css/base.css">
   <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/nav.css">
   <link rel="stylesheet" href="assets/css/lesson.css">
+  <link rel="stylesheet" href="assets/css/grammar.css">
   <link rel="stylesheet" href="assets/css/quiz.css">
   <link rel="stylesheet" href="assets/css/motion.css">
   <script>document.documentElement.className = 'js';</script>
   <script src="assets/js/site.js" defer></script>
   <script src="assets/js/progress.js" defer></script>
+  <script src="assets/js/account-rules.js" defer></script>
+  <script src="assets/js/supabase-config.js" defer></script>
+  <script src="assets/js/account.js" defer></script>
   <script src="assets/js/lesson.js" defer></script>
   <script src="assets/js/flashcards.js" defer></script>
   <script src="assets/js/quiz-core.js" defer></script>
-  <script src="assets/js/quiz-data.js" defer></script>
+  <script src="assets/js/quiz-data-1.js" defer></script>
   <script src="assets/js/quiz.js" defer></script>
   <script>
     window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
   </script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
-<body>
+<body data-chapter="capitulum-1">
   <!-- SPRITE:start -->
 <!-- Icons: Lucide v1.57.0 (ISC licence) -->
 <svg class="sprite" aria-hidden="true" focusable="false" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
@@ -39,12 +44,18 @@
   <symbol id="i-bone" viewBox="0 0 24 24"><path d="M17 10c.7-.7 1.69 0 2.5 0a2.5 2.5 0 1 0 0-5 .5.5 0 0 1-.5-.5 2.5 2.5 0 1 0-5 0c0 .81.7 1.8 0 2.5l-7 7c-.7.7-1.69 0-2.5 0a2.5 2.5 0 0 0 0 5c.28 0 .5.22.5.5a2.5 2.5 0 1 0 5 0c0-.81-.7-1.8 0-2.5Z"/></symbol>
   <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 5v16"/> <path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-circle-check-big" viewBox="0 0 24 24"><path d="M21.801 10A10 10 0 1 1 17 3.335"/> <path d="m9 11 3 3L22 4"/></symbol>
+  <symbol id="i-circle-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/> <path d="M12 17h.01"/></symbol>
   <symbol id="i-clapperboard" viewBox="0 0 24 24"><path d="m12.296 3.464 3.02 3.956"/> <path d="M20.2 6 3 11l-.9-2.4c-.3-1.1.3-2.2 1.3-2.5l13.5-4c1.1-.3 2.2.3 2.5 1.3z"/> <path d="M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/> <path d="m6.18 5.276 3.1 3.899"/></symbol>
+  <symbol id="i-compass" viewBox="0 0 24 24"><path d="m16.24 7.76-1.804 5.411a2 2 0 0 1-1.265 1.265L7.76 16.24l1.804-5.411a2 2 0 0 1 1.265-1.265z"/> <circle cx="12" cy="12" r="10"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 15V3"/> <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/> <path d="m7 10 5 5 5-5"/></symbol>
+  <symbol id="i-file-text" viewBox="0 0 24 24"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/> <path d="M14 2v5a1 1 0 0 0 1 1h5"/> <path d="M10 9H8"/> <path d="M16 13H8"/> <path d="M16 17H8"/></symbol>
   <symbol id="i-graduation-cap" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/> <path d="M22 10v6"/> <path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
   <symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/> <path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
   <symbol id="i-landmark" viewBox="0 0 24 24"><path d="M10 18v-7"/> <path d="M11.119 2.205a2 2 0 0 1 1.762 0l7.84 3.846A.5.5 0 0 1 20.5 7h-17a.5.5 0 0 1-.22-.949z"/> <path d="M14 18v-7"/> <path d="M18 18v-7"/> <path d="M3 22h18"/> <path d="M6 18v-7"/></symbol>
   <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/> <path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+  <symbol id="i-log-in" viewBox="0 0 24 24"><path d="m10 17 5-5-5-5"/> <path d="M15 12H3"/> <path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"/></symbol>
   <symbol id="i-mail" viewBox="0 0 24 24"><path d="m22 7-8.991 5.727a2 2 0 0 1-2.009 0L2 7"/> <rect x="2" y="4" width="20" height="16" rx="2"/></symbol>
   <symbol id="i-message-square" viewBox="0 0 24 24"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-pause" viewBox="0 0 24 24"><rect x="14" y="3" width="5" height="18" rx="1"/> <rect x="5" y="3" width="5" height="18" rx="1"/></symbol>
@@ -54,6 +65,8 @@
   <symbol id="i-split" viewBox="0 0 24 24"><path d="M16 3h5v5"/> <path d="M8 3H3v5"/> <path d="M12 22v-8.3a4 4 0 0 0-1.172-2.872L3 3"/> <path d="m15 9 6-6"/></symbol>
   <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/> <path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/> <path d="M5 21h14"/></symbol>
   <symbol id="i-table" viewBox="0 0 24 24"><path d="M12 3v18"/> <rect width="18" height="18" x="3" y="3" rx="2"/> <path d="M3 9h18"/> <path d="M3 15h18"/></symbol>
+  <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/> <circle cx="12" cy="12" r="6"/> <circle cx="12" cy="12" r="2"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/> <circle cx="12" cy="7" r="4"/></symbol>
 </svg>
 <!-- SPRITE:end -->
   <a class="skip-link" href="#main">Skip to content</a>
@@ -64,14 +77,44 @@
       <a class="brand" href="index.html">
         <img class="brand__logo" src="assets/img/logo.webp" srcset="assets/img/logo.webp 1x, assets/img/logo@2x.webp 2x" width="431" height="158" alt="Curatores, home">
       </a>
-      <nav class="site-nav" aria-label="Main">
-        <a class="site-nav__link" href="index.html#course">Course</a>
-        <a class="site-nav__link" href="capitulum-1.html" aria-current="page">Capitulum I</a>
-        <a class="site-nav__link" href="capitulum-2.html">Capitulum II</a>
-        <a class="site-nav__link" href="index.html#about">About</a>
-        <a class="site-nav__link" href="team.html">The Team</a>
-        <a class="btn btn--primary btn--sm" href="contact.html">Join Curatores</a>
-      </nav>
+      <!-- NAV:start -->
+<nav class="site-nav" aria-label="Main">
+  <a class="site-nav__link" href="index.html#course">Course</a>
+  <div class="nav-drop nav-drop--capitula" data-nav-drop>
+    <button class="site-nav__link nav-drop__toggle" type="button" aria-expanded="false" aria-controls="nav-capitula" data-nav-drop-toggle data-here>Capitula<svg class="icon nav-drop__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+    <div class="nav-drop__panel" id="nav-capitula">
+      <ul class="nav-drop__list">
+        <li><a class="nav-drop__link" href="capitulum-1.html" aria-current="page"><span class="nav-drop__num" aria-hidden="true">I</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum I</span><span class="nav-drop__desc">Introduction and the Nominative Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-2.html"><span class="nav-drop__num" aria-hidden="true">II</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum II</span><span class="nav-drop__desc">The Accusative Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-3.html"><span class="nav-drop__num" aria-hidden="true">III</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum III</span><span class="nav-drop__desc">The Genitive Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-4.html"><span class="nav-drop__num" aria-hidden="true">IV</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum IV</span><span class="nav-drop__desc">The Ablative Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-5.html"><span class="nav-drop__num" aria-hidden="true">V</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum V</span><span class="nav-drop__desc">The Dative Case</span></span></a></li>
+        <li><a class="nav-drop__link" href="capitulum-6.html"><span class="nav-drop__num" aria-hidden="true">VI</span><span class="nav-drop__text"><span class="nav-drop__label">Capitulum VI</span><span class="nav-drop__desc">Question Words</span></span></a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="nav-drop nav-drop--explore" data-nav-drop>
+    <button class="site-nav__link nav-drop__toggle" type="button" aria-expanded="false" aria-controls="nav-explore" data-nav-drop-toggle>Explore<svg class="icon nav-drop__chevron" aria-hidden="true"><use href="#i-chevron-down"/></svg></button>
+    <div class="nav-drop__panel" id="nav-explore">
+      <ul class="nav-drop__list">
+        <li><a class="nav-drop__link" href="etymology.html"><span class="nav-drop__icon"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg></span><span class="nav-drop__text"><span class="nav-drop__label">Etymology</span><span class="nav-drop__desc">Latin at work in English, field by field</span></span></a></li>
+      </ul>
+      <ul class="nav-drop__fields" aria-label="Etymology by field">
+        <li><a href="etymology.html#medicine"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg>Medicine</a></li>
+        <li><a href="etymology.html#law"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>Law</a></li>
+        <li><a href="etymology.html#architecture"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg>Architecture</a></li>
+        <li><a href="etymology.html#paleontology"><svg class="icon" aria-hidden="true"><use href="#i-bone"/></svg>Paleontology</a></li>
+      </ul>
+    </div>
+  </div>
+  <a class="site-nav__link" href="worksheets.html">Worksheets</a>
+  <a class="site-nav__link" href="index.html#about">About</a>
+  <a class="site-nav__link" href="team.html">The Team</a>
+  <a class="site-nav__link" href="account.html" data-account-login>Log in</a>
+  <a class="site-nav__link site-nav__user" href="account.html" data-account-user hidden><svg class="icon" aria-hidden="true"><use href="#i-user"/></svg><span data-account-name></span></a>
+  <a class="btn btn--primary btn--sm" href="account.html#create" data-account-join>Join Curatores</a>
+</nav>
+<!-- NAV:end -->
       <button class="menu-button" type="button" aria-expanded="false" aria-controls="menu" data-menu-button>
         <span class="menu-button__label">Menu</span>
         <span class="menu-button__icon" aria-hidden="true"></span>
@@ -80,16 +123,40 @@
   </header>
 
   <div class="menu" id="menu" data-menu hidden>
-    <nav aria-label="Menu">
-      <ol class="menu__list">
-        <li style="--i:0"><a href="index.html#course">Course <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:1"><a href="capitulum-1.html" aria-current="page">Capitulum I <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:2"><a href="capitulum-2.html">Capitulum II <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:3"><a href="index.html#about">About <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:4"><a href="team.html">The Team <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-        <li style="--i:5"><a href="contact.html">Join Curatores <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
-      </ol>
-    </nav>
+    <!-- MENU:start -->
+<nav aria-label="Menu">
+  <ol class="menu__list">
+    <li style="--i:0"><a href="index.html#course">Course <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:1" class="menu__group"><details class="menu__drop" open>
+      <summary>Capitula <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+      <ul class="menu__sub menu__sub--capitula">
+        <li><a href="capitulum-1.html" aria-current="page"><span class="menu__sub-num" aria-hidden="true">I</span><span><span class="sr-only">Capitulum I: </span>Introduction and the Nominative Case</span></a></li>
+        <li><a href="capitulum-2.html"><span class="menu__sub-num" aria-hidden="true">II</span><span><span class="sr-only">Capitulum II: </span>The Accusative Case</span></a></li>
+        <li><a href="capitulum-3.html"><span class="menu__sub-num" aria-hidden="true">III</span><span><span class="sr-only">Capitulum III: </span>The Genitive Case</span></a></li>
+        <li><a href="capitulum-4.html"><span class="menu__sub-num" aria-hidden="true">IV</span><span><span class="sr-only">Capitulum IV: </span>The Ablative Case</span></a></li>
+        <li><a href="capitulum-5.html"><span class="menu__sub-num" aria-hidden="true">V</span><span><span class="sr-only">Capitulum V: </span>The Dative Case</span></a></li>
+        <li><a href="capitulum-6.html"><span class="menu__sub-num" aria-hidden="true">VI</span><span><span class="sr-only">Capitulum VI: </span>Question Words</span></a></li>
+      </ul>
+    </details></li>
+    <li style="--i:2" class="menu__group"><details class="menu__drop">
+      <summary>Explore <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"/></svg></summary>
+      <ul class="menu__sub menu__sub--explore">
+        <li><a href="etymology.html"><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg><span>Etymology</span></a></li>
+        <li><a href="etymology.html#medicine"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg><span>Medicine</span></a></li>
+        <li><a href="etymology.html#law"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg><span>Law</span></a></li>
+        <li><a href="etymology.html#architecture"><svg class="icon" aria-hidden="true"><use href="#i-landmark"/></svg><span>Architecture</span></a></li>
+        <li><a href="etymology.html#paleontology"><svg class="icon" aria-hidden="true"><use href="#i-bone"/></svg><span>Paleontology</span></a></li>
+      </ul>
+    </details></li>
+    <li style="--i:3"><a href="worksheets.html">Worksheets <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:4"><a href="index.html#about">About <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:5"><a href="team.html">The Team <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:6" data-account-login><a href="account.html">Log in <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:7" data-account-user hidden><a href="account.html">Your account · <span data-account-name></span> <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+    <li style="--i:8" data-account-join><a href="account.html#create">Join Curatores <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a></li>
+  </ol>
+</nav>
+<!-- MENU:end -->
     <p class="menu__note"><span lang="la">Disce, et lingua vivet.</span> Learn, and the language will live.</p>
   </div>
 
@@ -103,17 +170,16 @@
               <li><span aria-current="page">Capitulum I</span></li>
             </ol>
           </nav>
-          <p class="eyebrow lesson-hero__eyebrow" data-load style="--d:100">Fundamentals</p>
-          <h1 class="lesson-hero__title" data-split>Capitulum I</h1>
-          <p class="lesson-hero__lead" data-load style="--d:450">Your first Latin words, the cases that show what each word is doing, and where those words still live in English. A fifteen-question quiz closes the chapter.</p>
+          <p class="eyebrow lesson-hero__eyebrow" data-load style="--d:100">Chapter 1 of 6</p>
+          <h1 class="lesson-hero__title" data-split><span class="lesson-hero__num">Capitulum I:</span> <span class="lesson-hero__topic">Introduction and the Nominative Case</span></h1>
+          <p class="lesson-hero__lead" data-load style="--d:450">Your first Latin words, the three traits every noun carries, and the nominative case: the subject of a sentence, and the words that describe it.</p>
           <ul class="lesson-hero__facts" data-load style="--d:550">
-            <li><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>17 words</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg>7 cases</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>24 roots</li>
-            <li><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>15 questions</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>18 words</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Nominative endings</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>10 questions</li>
           </ul>
           <div class="lesson-hero__actions" data-load style="--d:650">
-            <a class="btn btn--primary" href="#vocabulary">Start with vocabulary <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
+            <a class="btn btn--primary" href="#warmup">Start with the warm-up <svg class="icon btn__arrow" aria-hidden="true"><use href="#i-arrow-down"/></svg></a>
           </div>
         </div>
 
@@ -126,10 +192,11 @@
             <p class="progress-card__label" data-progress-label>Not started</p>
             <ul class="progress-card__parts">
               <li data-progress-part="vocabulary"><svg class="icon" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Vocabulary <span class="sr-only">, <span data-progress-status>not done</span></span></li>
-              <li data-progress-part="cases"><svg class="icon" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Cases <span class="sr-only">, <span data-progress-status>not done</span></span></li>
-              <li data-progress-part="etymology"><svg class="icon" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Etymology <span class="sr-only">, <span data-progress-status>not done</span></span></li>
+              <li data-progress-part="lesson"><svg class="icon" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Nominative <span class="sr-only">, <span data-progress-status>not done</span></span></li>
+              <li data-progress-part="endings"><svg class="icon" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Endings <span class="sr-only">, <span data-progress-status>not done</span></span></li>
               <li data-progress-part="quiz"><svg class="icon" aria-hidden="true"><use href="#i-circle-check-big"/></svg>Quiz <span class="sr-only">, <span data-progress-status>not done</span></span></li>
             </ul>
+            <p class="progress-card__best">Warm-up score <b data-progress-pretest>Not taken yet</b></p>
             <p class="progress-card__best">Best quiz score <b data-progress-best>Not taken yet</b></p>
           </div>
         </aside>
@@ -141,9 +208,10 @@
         <nav class="toc__nav" aria-label="In this chapter">
           <p class="toc__title">In this chapter</p>
           <ol class="toc__list">
+            <li><a href="#warmup" data-toc-link><svg class="icon" aria-hidden="true"><use href="#i-target"/></svg>Warm-up</a></li>
             <li data-progress-part="vocabulary"><a href="#vocabulary" data-toc-link><svg class="icon" aria-hidden="true"><use href="#i-book-open"/></svg>Vocabulary<svg class="icon toc__check" aria-hidden="true"><use href="#i-check"/></svg></a></li>
-            <li data-progress-part="cases"><a href="#cases" data-toc-link><svg class="icon" aria-hidden="true"><use href="#i-split"/></svg>Cases<svg class="icon toc__check" aria-hidden="true"><use href="#i-check"/></svg></a></li>
-            <li data-progress-part="etymology"><a href="#etymology" data-toc-link><svg class="icon" aria-hidden="true"><use href="#i-sprout"/></svg>Etymology<svg class="icon toc__check" aria-hidden="true"><use href="#i-check"/></svg></a></li>
+            <li data-progress-part="lesson"><a href="#lesson" data-toc-link><svg class="icon" aria-hidden="true"><use href="#i-graduation-cap"/></svg>Nominative<svg class="icon toc__check" aria-hidden="true"><use href="#i-check"/></svg></a></li>
+            <li data-progress-part="endings"><a href="#endings" data-toc-link><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Endings<svg class="icon toc__check" aria-hidden="true"><use href="#i-check"/></svg></a></li>
             <li data-progress-part="quiz"><a href="#quiz" data-toc-link><svg class="icon" aria-hidden="true"><use href="#i-award"/></svg>Quiz<svg class="icon toc__check" aria-hidden="true"><use href="#i-check"/></svg></a></li>
           </ol>
           <div class="meter toc__meter" aria-hidden="true"><span data-progress-meter></span></div>
@@ -151,14 +219,31 @@
       </aside>
 
       <div class="lesson__body">
+        <!-- Warm-up: the chapter's quiz before the lessons. It shows only the score at the end. -->
+        <section class="block" id="warmup" aria-labelledby="warmup-title" data-spy>
+          <header class="block__head" data-reveal>
+            <span class="block__badge" aria-hidden="true"><svg class="icon"><use href="#i-target"/></svg></span>
+            <div>
+              <p class="block__kicker">Before you start</p>
+              <h2 class="block__title" id="warmup-title">Warm-up quiz</h2>
+              <p class="block__sub">See how much you already know. You get your score at the end, but not the answers: the chapter teaches those. Take the same quiz at the end of the chapter and compare.</p>
+            </div>
+          </header>
+
+          <div class="quiz card card--frame" id="warmup-quiz" data-quiz data-quiz-mode="warmup" data-quiz-next="#vocabulary" data-reveal>
+            <noscript><p>The quiz needs JavaScript. Turn it on in your browser to take it.</p></noscript>
+          </div>
+          <p class="warmup-skip"><a href="#vocabulary">Skip the warm-up</a></p>
+        </section>
+
         <!-- Part 1: Vocabulary -->
         <section class="block" id="vocabulary" aria-labelledby="vocabulary-title" data-spy>
           <header class="block__head" data-reveal>
             <span class="block__badge" aria-hidden="true"><svg class="icon"><use href="#i-book-open"/></svg></span>
             <div>
-              <p class="block__kicker">Part 1 · Introduction</p>
+              <p class="block__kicker">Part 1 · Words</p>
               <h2 class="block__title" id="vocabulary-title">Vocabulary</h2>
-              <p class="block__sub">Tap a card to flip it. Each verb is given in its <em>he, she or it</em> form, so <i lang="la">videt</i> means “he, she or it sees.”</p>
+              <p class="block__sub">Tap a card to flip it. Greetings come in two forms: one for a single person, one for more than one.</p>
             </div>
           </header>
 
@@ -169,7 +254,7 @@
                 <button class="chip" type="button" aria-pressed="false" data-filter="greeting">Greetings</button>
                 <button class="chip" type="button" aria-pressed="false" data-filter="noun">Nouns</button>
                 <button class="chip" type="button" aria-pressed="false" data-filter="adjective">Adjectives</button>
-                <button class="chip" type="button" aria-pressed="false" data-filter="verb">Verbs</button>
+                <button class="chip" type="button" aria-pressed="false" data-filter="other">Other</button>
               </div>
               <button class="chip vocab__flip-all" type="button" data-flip-all>
                 <svg class="icon" aria-hidden="true"><use href="#i-rotate-ccw"/></svg><span data-flip-all-text>Flip all</span>
@@ -179,172 +264,132 @@
             <ul class="flashcards">
               <li data-group="greeting"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Greeting</span><span class="flashcard__word" lang="la">Salve, salvete</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Hello</span><span class="flashcard__note">to one person, to more than one</span></span></span></button></li>
               <li data-group="greeting"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Greeting</span><span class="flashcard__word" lang="la">Vale, valete</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Goodbye</span><span class="flashcard__note">to one person, to more than one</span></span></span></button></li>
-              <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Mater</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Mother</span><span class="flashcard__note">as in maternal</span></span></span></button></li>
-              <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Pater</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Father</span><span class="flashcard__note">as in paternal</span></span></span></button></li>
               <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Puella</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Girl</span></span></span></button></li>
               <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Puer</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Boy</span><span class="flashcard__note">as in puerile</span></span></span></button></li>
+              <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Vir</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Man</span><span class="flashcard__note">as in virile</span></span></span></button></li>
+              <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Femina</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Woman</span><span class="flashcard__note">as in feminine</span></span></span></button></li>
+              <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Insula</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Island</span><span class="flashcard__note">as in peninsula</span></span></span></button></li>
+              <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Oppidum</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">City</span><span class="flashcard__note">a town</span></span></span></button></li>
+              <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Fluvius</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">River</span><span class="flashcard__note">as in fluvial</span></span></span></button></li>
+              <li data-group="noun"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Noun</span><span class="flashcard__word" lang="la">Villa</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">House</span><span class="flashcard__note">a country house</span></span></span></button></li>
+              <li data-group="other"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Est, sunt</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Is, are</span><span class="flashcard__note">he, she or it is; they are</span></span></span></button></li>
+              <li data-group="other"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Adverb</span><span class="flashcard__word" lang="la">Non</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Not</span><span class="flashcard__note">as in nonsense</span></span></span></button></li>
+              <li data-group="adjective"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Adjective</span><span class="flashcard__word" lang="la">Magnus</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Big</span><span class="flashcard__note">as in magnify</span></span></span></button></li>
+              <li data-group="adjective"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Adjective</span><span class="flashcard__word" lang="la">Parvus</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Small</span></span></span></button></li>
               <li data-group="adjective"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Adjective</span><span class="flashcard__word" lang="la">Iratus</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Angry</span><span class="flashcard__note">as in irate</span></span></span></button></li>
               <li data-group="adjective"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Adjective</span><span class="flashcard__word" lang="la">Laetus</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Happy</span></span></span></button></li>
-              <li data-group="adjective"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Adjective</span><span class="flashcard__word" lang="la">Tristis</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Sad</span></span></span></button></li>
-              <li data-group="verb"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Plorat</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Cries</span><span class="flashcard__note">he, she or it cries</span></span></span></button></li>
-              <li data-group="verb"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Videt</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Sees</span><span class="flashcard__note">as in video</span></span></span></button></li>
-              <li data-group="verb"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Dormit</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Sleeps</span><span class="flashcard__note">as in dormitory</span></span></span></button></li>
-              <li data-group="verb"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Audit</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Hears</span><span class="flashcard__note">as in audience</span></span></span></button></li>
-              <li data-group="verb"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Pulsat</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Hits</span></span></span></button></li>
-              <li data-group="verb"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Venit</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Comes</span><span class="flashcard__note">as in advent</span></span></span></button></li>
-              <li data-group="verb"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Discedit</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Leaves</span><span class="flashcard__note">goes away, departs</span></span></span></button></li>
-              <li data-group="verb"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Verb</span><span class="flashcard__word" lang="la">Ridet</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Laughs</span><span class="flashcard__note">as in ridiculous</span></span></span></button></li>
+              <li data-group="adjective"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Adjective</span><span class="flashcard__word" lang="la">Probus</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Good</span><span class="flashcard__note">honest, as in probity</span></span></span></button></li>
+              <li data-group="adjective"><button class="flashcard" type="button" aria-pressed="false"><span class="flashcard__inner"><span class="flashcard__face flashcard__front"><span class="flashcard__type">Adjective</span><span class="flashcard__word" lang="la">Improbus</span><span class="flashcard__hint">Flip</span></span><span class="flashcard__face flashcard__back" aria-hidden="true"><span class="flashcard__meaning">Bad</span><span class="flashcard__note">the opposite of probus</span></span></span></button></li>
             </ul>
 
             <div class="vocab__foot">
               <div class="meter vocab__meter" aria-hidden="true"><span data-seen-meter></span></div>
-              <p class="vocab__count"><span data-seen-count>0</span> of 17 cards seen</p>
+              <p class="vocab__count"><span data-seen-count>0</span> of 18 cards seen</p>
             </div>
           </div>
         </section>
 
-        <!-- Part 2: Cases -->
-        <section class="block" id="cases" aria-labelledby="cases-title" data-spy>
+        <!-- Part 2: Nominative -->
+        <section class="block" id="lesson" aria-labelledby="lesson-title" data-spy>
           <header class="block__head" data-reveal>
-            <span class="block__badge" aria-hidden="true"><svg class="icon"><use href="#i-split"/></svg></span>
+            <span class="block__badge" aria-hidden="true"><svg class="icon"><use href="#i-graduation-cap"/></svg></span>
             <div>
-              <p class="block__kicker">Part 2 · Introduction</p>
-              <h2 class="block__title" id="cases-title">Cases</h2>
-              <p class="block__sub">A Latin noun changes its ending to show its job in the sentence. Latin has six main cases, plus a seventh, the locative, used for a handful of place names. Open each case to see <i lang="la">puella</i>, girl, at work.</p>
+              <p class="block__kicker">Part 2 · Grammar</p>
+              <h2 class="block__title" id="lesson-title">Nouns and the nominative</h2>
+              <p class="block__sub">What a noun is, the case that shows who or what a sentence is about, and how adjectives agree with nouns.</p>
             </div>
           </header>
 
-          <div class="cases card card--frame" data-tabs data-track="cases" data-reveal>
-            <div class="cases__list" role="tablist" aria-label="Cases" aria-orientation="vertical">
-              <button class="cases__tab" type="button" role="tab" id="case-tab-nom" aria-controls="case-nom" aria-selected="true"><span>Nominative</span><span class="cases__ending">-a</span></button>
-              <button class="cases__tab" type="button" role="tab" id="case-tab-acc" aria-controls="case-acc" aria-selected="false" tabindex="-1"><span>Accusative</span><span class="cases__ending">-am</span></button>
-              <button class="cases__tab" type="button" role="tab" id="case-tab-gen" aria-controls="case-gen" aria-selected="false" tabindex="-1"><span>Genitive</span><span class="cases__ending">-ae</span></button>
-              <button class="cases__tab" type="button" role="tab" id="case-tab-dat" aria-controls="case-dat" aria-selected="false" tabindex="-1"><span>Dative</span><span class="cases__ending">-ae</span></button>
-              <button class="cases__tab" type="button" role="tab" id="case-tab-abl" aria-controls="case-abl" aria-selected="false" tabindex="-1"><span>Ablative</span><span class="cases__ending">-ā</span></button>
-              <button class="cases__tab" type="button" role="tab" id="case-tab-voc" aria-controls="case-voc" aria-selected="false" tabindex="-1"><span>Vocative</span><span class="cases__ending">-a</span></button>
-              <button class="cases__tab" type="button" role="tab" id="case-tab-loc" aria-controls="case-loc" aria-selected="false" tabindex="-1"><span>Locative</span><span class="cases__ending">-ae</span></button>
-            </div>
-
-            <div class="cases__panels">
-              <div class="cases__panel" role="tabpanel" id="case-nom" aria-labelledby="case-tab-nom" tabindex="0">
-                <h3 class="cases__name">Nominative</h3>
-                <p class="cases__use">The subject of the sentence: the one doing the action.</p>
-                <p class="cases__example" lang="la">Puell<span class="end">a</span> ridet.</p>
-                <p class="cases__tr">The girl laughs.</p>
-              </div>
-              <div class="cases__panel" role="tabpanel" id="case-acc" aria-labelledby="case-tab-acc" tabindex="0">
-                <h3 class="cases__name">Accusative</h3>
-                <p class="cases__use">The direct object: the noun an action is done to.</p>
-                <p class="cases__example" lang="la">Pater puell<span class="end">am</span> videt.</p>
-                <p class="cases__tr">The father sees the girl.</p>
-              </div>
-              <div class="cases__panel" role="tabpanel" id="case-gen" aria-labelledby="case-tab-gen" tabindex="0">
-                <h3 class="cases__name">Genitive</h3>
-                <p class="cases__use">Possession: whose something is.</p>
-                <p class="cases__example" lang="la">Mater puell<span class="end">ae</span></p>
-                <p class="cases__tr">The girl’s mother</p>
-              </div>
-              <div class="cases__panel" role="tabpanel" id="case-dat" aria-labelledby="case-tab-dat" tabindex="0">
-                <h3 class="cases__name">Dative</h3>
-                <p class="cases__use">The indirect object: the noun receiving the direct object.</p>
-                <p class="cases__example" lang="la">Puer puell<span class="end">ae</span> librum dat.</p>
-                <p class="cases__tr">The boy gives the girl a book.</p>
-              </div>
-              <div class="cases__panel" role="tabpanel" id="case-abl" aria-labelledby="case-tab-abl" tabindex="0">
-                <h3 class="cases__name">Ablative</h3>
-                <p class="cases__use">Means, location or source: by, with, in or from something.</p>
-                <p class="cases__example" lang="la">Puer cum puell<span class="end">ā</span> venit.</p>
-                <p class="cases__tr">The boy goes with the girl.</p>
-              </div>
-              <div class="cases__panel" role="tabpanel" id="case-voc" aria-labelledby="case-tab-voc" tabindex="0">
-                <h3 class="cases__name">Vocative</h3>
-                <p class="cases__use">The person being spoken to.</p>
-                <p class="cases__example" lang="la">Salve, puell<span class="end">a</span>!</p>
-                <p class="cases__tr">Hello, girl!</p>
-              </div>
-              <div class="cases__panel" role="tabpanel" id="case-loc" aria-labelledby="case-tab-loc" tabindex="0">
-                <h3 class="cases__name">Locative</h3>
-                <p class="cases__use">A location, mostly for names of cities. <i lang="la">Puella</i> has no locative, so this example uses Rome.</p>
-                <p class="cases__example" lang="la">Puella Rom<span class="end">ae</span> dormit.</p>
-                <p class="cases__tr">The girl sleeps in Rome.</p>
-              </div>
-            </div>
-
-            <div class="cases__forms">
-              <p class="cases__forms-title"><i lang="la">Puella</i> in every case</p>
-              <ol class="cases__strip" aria-label="Forms of puella">
-                <li data-case-form="0"><span>Nom.</span><b lang="la">puell<em>a</em></b></li>
-                <li data-case-form="1"><span>Acc.</span><b lang="la">puell<em>am</em></b></li>
-                <li data-case-form="2"><span>Gen.</span><b lang="la">puell<em>ae</em></b></li>
-                <li data-case-form="3"><span>Dat.</span><b lang="la">puell<em>ae</em></b></li>
-                <li data-case-form="4"><span>Abl.</span><b lang="la">puell<em>ā</em></b></li>
-                <li data-case-form="5"><span>Voc.</span><b lang="la">puell<em>a</em></b></li>
-                <li data-case-form="6"><span>Loc.</span><b lang="la">Rom<em>ae</em></b></li>
-              </ol>
-            </div>
+        <div class="lesson-flow" data-track-read="lesson">
+          <h3 class="lesson-h"><span>Nouns</span></h3>
+          <div class="lesson-text">
+            <p>A noun is a person, place, or thing. There are three main traits of a noun:</p>
           </div>
+          <ul class="terms">
+            <li class="term"><p class="term__name">Case</p><p class="term__def">Used to indicate the use of the noun. For this chapter, we will only use the <b>nominative</b> case.</p></li>
+            <li class="term"><p class="term__name">Declension and gender</p><p class="term__def"><b>Declension:</b> the groups nouns are put into, which indicate their endings. For this chapter, we will only use the 1st and 2nd declensions.</p><p class="term__def"><b>Gender:</b> masculine, feminine, or neuter. Gender shows how nouns end within a declension.</p></li>
+            <li class="term"><p class="term__name">Number</p><p class="term__def">Either singular or plural.</p></li>
+          </ul>
+
+          <h3 class="lesson-h"><span>The nominative case</span></h3>
+          <div class="lesson-text">
+            <p>The nominative case is used to show the <b>subject</b> and the <b>subject complement</b> of a sentence.</p>
+          </div>
+          <ul class="terms">
+            <li class="term"><p class="term__name">Subject</p><p class="term__def">A person, place, or thing which a sentence is about. The subject often performs the action of the verb or is being described in the sentence.</p></li>
+            <li class="term"><p class="term__name">Subject complement</p><p class="term__def">A word that describes, identifies, or refers back to the subject.</p></li>
+            <li class="term"><p class="term__name">Linking verb</p><p class="term__def">Linking verbs are used to link the subject and the subject complement. <i lang="la">Est</i> (is) and <i lang="la">sunt</i> (are) are linking verbs.</p></li>
+          </ul>
+          <ol class="examples">
+            <li class="ex card">
+              <p class="ex__la" lang="la"><span class="w w--gold"><span class="w__word">Marcus</span><span class="w__role" lang="en"><span class="sr-only">(</span>subject<span class="sr-only">)</span></span></span> <span class="w w--muted"><span class="w__word">est</span><span class="w__role" lang="en"><span class="sr-only">(</span>linking verb<span class="sr-only">)</span></span></span> <span class="w w--clay"><span class="w__word">puer.</span><span class="w__role" lang="en"><span class="sr-only">(</span>subject complement<span class="sr-only">)</span></span></span></p>
+              <p class="ex__en">Marcus is a boy.</p>
+            </li>
+            <li class="ex card">
+              <p class="ex__la" lang="la"><span class="w w--gold"><span class="w__word">Iulia</span><span class="w__role" lang="en"><span class="sr-only">(</span>subject<span class="sr-only">)</span></span></span> <span class="w w--clay"><span class="w__word">puella</span><span class="w__role" lang="en"><span class="sr-only">(</span>subject complement<span class="sr-only">)</span></span></span> <span class="w w--muted"><span class="w__word">est.</span><span class="w__role" lang="en"><span class="sr-only">(</span>linking verb<span class="sr-only">)</span></span></span></p>
+              <p class="ex__en">Iulia is a girl.</p>
+              <p class="ex__note">Latin often puts the verb last. The subject and the subject complement are both in the nominative case.</p>
+            </li>
+          </ol>
+
+          <h3 class="lesson-h"><span>Adjectives</span></h3>
+          <div class="lesson-text">
+            <p>Adjectives are used to describe nouns. Their endings have to agree with the noun they are describing.</p>
+            <p>The adjectives below are 1st/2nd declension; therefore, their endings are identical to the noun endings of 1st and 2nd declension nouns when describing them.</p>
+          </div>
+          <ul class="wordlist">
+            <li><span lang="la">Magnus</span><span>big</span></li>
+            <li><span lang="la">Parvus</span><span>small</span></li>
+            <li><span lang="la">Iratus</span><span>angry</span></li>
+            <li><span lang="la">Laetus</span><span>happy</span></li>
+            <li><span lang="la">Probus</span><span>good</span></li>
+            <li><span lang="la">Improbus</span><span>bad</span></li>
+          </ul>
+          <ol class="examples">
+            <li class="ex card">
+              <p class="ex__la" lang="la"><span class="w w--gold"><span class="w__word">Iulia</span><span class="w__role" lang="en"><span class="sr-only">(</span>subject<span class="sr-only">)</span></span></span> <span class="w w--sage"><span class="w__word">laet<span class="end">a</span></span><span class="w__role" lang="en"><span class="sr-only">(</span>adjective<span class="sr-only">)</span></span></span> <span class="w w--muted"><span class="w__word">est.</span><span class="w__role" lang="en"><span class="sr-only">(</span>linking verb<span class="sr-only">)</span></span></span></p>
+              <p class="ex__en">Iulia is happy.</p>
+              <p class="ex__note"><i lang="la">Laeta</i> ends in -a to agree with <i lang="la">Iulia</i>, a feminine noun.</p>
+            </li>
+            <li class="ex card">
+              <p class="ex__la" lang="la"><span class="w w--gold"><span class="w__word">Puer<span class="end">ī</span></span><span class="w__role" lang="en"><span class="sr-only">(</span>subject<span class="sr-only">)</span></span></span> <span class="w w--sage"><span class="w__word">irat<span class="end">ī</span></span><span class="w__role" lang="en"><span class="sr-only">(</span>adjective<span class="sr-only">)</span></span></span> <span class="w w--muted"><span class="w__word">sunt.</span><span class="w__role" lang="en"><span class="sr-only">(</span>linking verb<span class="sr-only">)</span></span></span></p>
+              <p class="ex__en">The boys are angry.</p>
+              <p class="ex__note">A plural subject takes a plural adjective and a plural verb: <i lang="la">puerī</i>, <i lang="la">iratī</i>, <i lang="la">sunt</i>.</p>
+            </li>
+            <li class="ex card">
+              <p class="ex__la" lang="la"><span class="w w--gold"><span class="w__word">Marcus</span><span class="w__role" lang="en"><span class="sr-only">(</span>subject<span class="sr-only">)</span></span></span> <span class="w w--muted"><span class="w__word">est</span><span class="w__role" lang="en"><span class="sr-only">(</span>linking verb<span class="sr-only">)</span></span></span> <span class="w w--clay"><span class="w__word">puer</span><span class="w__role" lang="en"><span class="sr-only">(</span>subject complement<span class="sr-only">)</span></span></span> <span class="w w--sage"><span class="w__word">prob<span class="end">us</span>.</span><span class="w__role" lang="en"><span class="sr-only">(</span>adjective<span class="sr-only">)</span></span></span></p>
+              <p class="ex__en">Marcus is a good boy.</p>
+              <p class="ex__note">Here the adjective describes <i lang="la">puer</i>, the subject complement, so it is masculine and singular too.</p>
+            </li>
+          </ol>
+        </div>
         </section>
 
-        <!-- Part 3: Etymology -->
-        <section class="block" id="etymology" aria-labelledby="etymology-title" data-spy>
+        <!-- Part 3: Endings -->
+        <section class="block" id="endings" aria-labelledby="endings-title" data-spy>
           <header class="block__head" data-reveal>
-            <span class="block__badge" aria-hidden="true"><svg class="icon"><use href="#i-sprout"/></svg></span>
+            <span class="block__badge" aria-hidden="true"><svg class="icon"><use href="#i-table"/></svg></span>
             <div>
-              <p class="block__kicker">Part 3</p>
-              <h2 class="block__title" id="etymology-title">Etymology</h2>
-              <p class="block__sub">Find out how Latin is still used today. Open each field to see its Latin.</p>
+              <p class="block__kicker">Part 3 · Chart</p>
+              <h2 class="block__title" id="endings-title">Nominative endings</h2>
+              <p class="block__sub">The first and second declensions in the nominative case. Keep this chart handy for the quiz.</p>
             </div>
           </header>
 
-          <div class="etym" data-tabs data-track="etymology" data-reveal>
-            <div class="segmented" role="tablist" aria-label="Fields that use Latin">
-              <span class="segmented__thumb" aria-hidden="true" data-tab-indicator></span>
-              <button class="segmented__tab" type="button" role="tab" id="tab-medicine" aria-controls="panel-medicine" aria-selected="true"><svg class="icon" aria-hidden="true"><use href="#i-heart-pulse"/></svg>Medicine</button>
-              <button class="segmented__tab" type="button" role="tab" id="tab-law" aria-controls="panel-law" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-scale"/></svg>Law</button>
-              <button class="segmented__tab" type="button" role="tab" id="tab-paleontology" aria-controls="panel-paleontology" aria-selected="false" tabindex="-1"><svg class="icon" aria-hidden="true"><use href="#i-bone"/></svg>Paleontology</button>
-            </div>
-
-            <div class="etym__panel" role="tabpanel" id="panel-medicine" aria-labelledby="tab-medicine" tabindex="0">
-              <p class="etym__intro">Doctors name the body in Latin. The part each English word shares with its root is marked in gold.</p>
-              <ul class="roots">
-                <li class="root"><p class="root__term" lang="la">Bracchium</p><p class="root__meaning">arm</p><p class="root__use"><b>brach</b>ial, <b>brac</b>elet, em<b>brac</b>e</p></li>
-                <li class="root"><p class="root__term" lang="la">Cerebrum</p><p class="root__meaning">brain</p><p class="root__use"><b>cerebr</b>al, <b>cerebr</b>ospinal</p></li>
-                <li class="root"><p class="root__term" lang="la">Manus</p><p class="root__meaning">hand</p><p class="root__use"><b>man</b>ual, <b>man</b>icure, <b>man</b>uscript</p></li>
-                <li class="root"><p class="root__term" lang="la">Oculus</p><p class="root__meaning">eye</p><p class="root__use"><b>ocul</b>ar, bin<b>ocul</b>ars</p></li>
-                <li class="root"><p class="root__term" lang="la">Cor, cordis</p><p class="root__meaning">heart</p><p class="root__use"><b>cord</b>ial, ac<b>cord</b></p></li>
-                <li class="root"><p class="root__term" lang="la">Dens, dentis</p><p class="root__meaning">tooth</p><p class="root__use"><b>dent</b>al, <b>dent</b>ist, <b>dent</b>ures</p></li>
-                <li class="root"><p class="root__term" lang="la">Pes, pedis</p><p class="root__meaning">foot</p><p class="root__use"><b>ped</b>al, <b>ped</b>estrian, <b>ped</b>icure</p></li>
-                <li class="root"><p class="root__term" lang="la">Pulmo, pulmonis</p><p class="root__meaning">lung</p><p class="root__use"><b>pulmon</b>ary</p></li>
-              </ul>
-            </div>
-
-            <div class="etym__panel" role="tabpanel" id="panel-law" aria-labelledby="tab-law" tabindex="0">
-              <p class="etym__intro">Courts still use whole Latin phrases. Each is shown with its literal meaning and how it is used today.</p>
-              <ul class="roots">
-                <li class="root"><p class="root__term" lang="la">Habeas corpus</p><p class="root__meaning">“you should have the body”</p><p class="root__use">An order to bring a detained person before a judge.</p></li>
-                <li class="root"><p class="root__term" lang="la">Subpoena</p><p class="root__meaning">“under penalty”</p><p class="root__use">An order to appear in court.</p></li>
-                <li class="root"><p class="root__term" lang="la">Pro bono</p><p class="root__meaning">“for the good”</p><p class="root__use">Legal work done without charge.</p></li>
-                <li class="root"><p class="root__term" lang="la">Bona fide</p><p class="root__meaning">“in good faith”</p><p class="root__use">Genuine, made without intent to deceive.</p></li>
-                <li class="root"><p class="root__term" lang="la">De facto</p><p class="root__meaning">“from the fact”</p><p class="root__use">True in practice, even if not official.</p></li>
-                <li class="root"><p class="root__term" lang="la">Affidavit</p><p class="root__meaning">“he has declared on oath”</p><p class="root__use">A written statement sworn to be true.</p></li>
-                <li class="root"><p class="root__term" lang="la">Alibi</p><p class="root__meaning">“elsewhere”</p><p class="root__use">Evidence that you were somewhere else.</p></li>
-                <li class="root"><p class="root__term" lang="la">Veto</p><p class="root__meaning">“I forbid”</p><p class="root__use">The power to reject a decision.</p></li>
-              </ul>
-            </div>
-
-            <div class="etym__panel" role="tabpanel" id="panel-paleontology" aria-labelledby="tab-paleontology" tabindex="0">
-              <p class="etym__intro">Fossil hunters borrow Latin for the rocks they dig and the animals they name.</p>
-              <ul class="roots">
-                <li class="root"><p class="root__term" lang="la">Fossil</p><p class="root__meaning">from <i lang="la">fossilis</i>, “dug up”</p><p class="root__use">The preserved remains of ancient life.</p></li>
-                <li class="root"><p class="root__term" lang="la">Extinct</p><p class="root__meaning">from <i lang="la">exstinctus</i>, “put out,” like a fire</p><p class="root__use">A species with no living members.</p></li>
-                <li class="root"><p class="root__term" lang="la">Stratum</p><p class="root__meaning">“a layer,” plural <i lang="la">strata</i></p><p class="root__use">One layer of rock, read like a page of time.</p></li>
-                <li class="root"><p class="root__term" lang="la">Vertebra</p><p class="root__meaning">“a joint,” from <i lang="la">vertere</i>, to turn</p><p class="root__use">One bone of the spine.</p></li>
-                <li class="root"><p class="root__term" lang="la">Tyrannosaurus rex</p><p class="root__meaning"><i lang="la">rex</i>, “king”</p><p class="root__use">The tyrant lizard king: <i>tyrannosaurus</i> is Greek, <i lang="la">rex</i> is Latin.</p></li>
-                <li class="root"><p class="root__term" lang="la">Velociraptor</p><p class="root__meaning"><i lang="la">velox</i>, “swift,” and <i lang="la">raptor</i>, “robber”</p><p class="root__use">The swift thief.</p></li>
-                <li class="root"><p class="root__term" lang="la">Spinosaurus</p><p class="root__meaning"><i lang="la">spina</i>, “spine”</p><p class="root__use">The spine lizard, named for the tall spines along its back.</p></li>
-                <li class="root"><p class="root__term" lang="la">Carnotaurus</p><p class="root__meaning"><i lang="la">caro, carnis</i>, “flesh,” and <i lang="la">taurus</i>, “bull”</p><p class="root__use">The meat-eating bull, named for the horns above its eyes.</p></li>
-              </ul>
-            </div>
+          <div class="chart card card--frame" data-reveal data-track-read="endings">
+            <h3 class="chart__title">The nominative, 1st and 2nd declensions</h3>
+            <table class="endings">
+              <caption class="sr-only">The nominative, 1st and 2nd declensions</caption>
+              <thead><tr><th scope="col">Declension</th><th scope="col">Singular</th><th scope="col">Plural</th></tr></thead>
+              <tbody>
+                <tr><th scope="row"><span class="endings__row">1st declension</span><span class="endings__kind">Feminine · <i>puella</i>, girl</span></th><td data-label="Singular"><span class="endings__end">-a</span><span class="endings__eg" lang="la">puell<em>a</em></span></td><td data-label="Plural"><span class="endings__end">-ae</span><span class="endings__eg" lang="la">puell<em>ae</em></span></td></tr>
+                <tr><th scope="row"><span class="endings__row">2nd declension</span><span class="endings__kind">Masculine · <i>fluvius</i>, river</span></th><td data-label="Singular"><span class="endings__end">-us</span><span class="endings__eg" lang="la">fluvi<em>us</em></span></td><td data-label="Plural"><span class="endings__end">-ī</span><span class="endings__eg" lang="la">fluvi<em>ī</em></span></td></tr>
+                <tr><th scope="row"><span class="endings__row">2nd declension</span><span class="endings__kind">Masculine in -er and -ir · <i>puer</i>, <i>vir</i></span></th><td data-label="Singular"><span class="endings__end">-er, -ir</span><span class="endings__eg" lang="la">puer, vir</span></td><td data-label="Plural"><span class="endings__end">-ī</span><span class="endings__eg" lang="la">puer<em>ī</em>, vir<em>ī</em></span></td></tr>
+                <tr><th scope="row"><span class="endings__row">2nd declension</span><span class="endings__kind">Neuter · <i>oppidum</i>, city</span></th><td data-label="Singular"><span class="endings__end">-um</span><span class="endings__eg" lang="la">oppid<em>um</em></span></td><td data-label="Plural"><span class="endings__end">-a</span><span class="endings__eg" lang="la">oppid<em>a</em></span></td></tr>
+              </tbody>
+            </table>
+            <p class="chart__note">Most first-declension nouns are feminine, like <i lang="la">puella</i>, <i lang="la">femina</i>, <i lang="la">insula</i> and <i lang="la">villa</i>. Second-declension nouns in -us, -er and -ir are mostly masculine, and those in -um are neuter.</p>
+            <p class="chart__note">Adjectives match their noun: <i lang="la">puella laeta</i>, <i lang="la">fluvius magnus</i>, <i lang="la">oppidum parvum</i>.</p>
           </div>
         </section>
 
@@ -353,13 +398,13 @@
           <header class="block__head" data-reveal>
             <span class="block__badge" aria-hidden="true"><svg class="icon"><use href="#i-award"/></svg></span>
             <div>
-              <p class="block__kicker">Part 4</p>
+              <p class="block__kicker">Part 4 · Test</p>
               <h2 class="block__title" id="quiz-title">Quiz</h2>
-              <p class="block__sub">Test your knowledge: fifteen questions with instant feedback.</p>
+              <p class="block__sub">Test your knowledge: ten questions with instant feedback. Compare your score with the warm-up.</p>
             </div>
           </header>
 
-          <div class="quiz card card--frame" data-quiz data-reveal>
+          <div class="quiz card card--frame" id="final-quiz" data-quiz data-reveal>
             <noscript><p>The quiz needs JavaScript. Turn it on in your browser to take it.</p></noscript>
           </div>
         </section>
@@ -383,11 +428,22 @@
     </div>
     <nav class="footer-nav" aria-label="Footer">
       <div>
+        <p class="footer-nav__title">Capitula</p>
+        <ul>
+          <li><a href="capitulum-1.html">Capitulum I</a></li>
+          <li><a href="capitulum-2.html">Capitulum II</a></li>
+          <li><a href="capitulum-3.html">Capitulum III</a></li>
+          <li><a href="capitulum-4.html">Capitulum IV</a></li>
+          <li><a href="capitulum-5.html">Capitulum V</a></li>
+          <li><a href="capitulum-6.html">Capitulum VI</a></li>
+        </ul>
+      </div>
+      <div>
         <p class="footer-nav__title">Learn</p>
         <ul>
           <li><a href="index.html#course">Course</a></li>
-          <li><a href="capitulum-1.html">Capitulum I</a></li>
-          <li><a href="capitulum-2.html">Capitulum II</a></li>
+          <li><a href="etymology.html">Etymology</a></li>
+          <li><a href="worksheets.html">Worksheets</a></li>
         </ul>
       </div>
       <div>
@@ -396,7 +452,7 @@
           <li><a href="index.html#about">About</a></li>
           <li><a href="team.html">The Team</a></li>
           <li><a href="contact.html">Contact</a></li>
-          <li><a href="contact.html">Join Curatores</a></li>
+          <li><a href="account.html#create">Join Curatores</a></li>
         </ul>
       </div>
     </nav>

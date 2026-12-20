@@ -427,3 +427,77 @@
 .quiz__restart {
   margin-top: var(--space-5);
 }
+
+/* ---------- Warm-up quiz: the same questions, no right or wrong until the score ---------- */
+
+.option.is-picked {
+  border-color: var(--plaster);
+  background: rgb(246 236 220 / 0.08);
+  box-shadow: 0 0 0 3px rgb(246 236 220 / 0.12);
+}
+
+.option.is-picked .option__key {
+  background: var(--plaster);
+  color: var(--night);
+}
+
+.quiz__progress .is-done {
+  background: rgb(246 236 220 / 0.55);
+}
+
+.quiz__feedback.is-noted {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--on-night-muted);
+  animation: rise 0.45s var(--ease-out) both;
+}
+
+.warmup-result__label {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+
+.warmup-result__score {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: var(--space-2);
+  font-weight: 400;
+}
+
+.warmup-result__score:focus {
+  outline: none;
+}
+
+.warmup-result__score .quiz__total-num {
+  font-size: clamp(4rem, 2.5rem + 5vw, 6rem);
+}
+
+.warmup-result__of {
+  font-family: var(--font-ui);
+  font-size: var(--text-md);
+  color: var(--on-night-muted);
+}
+
+.warmup-result .quiz__total {
+  max-width: 40ch;
+  margin-inline: auto;
+}
+
+.warmup-result__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem 1rem;
+  margin-top: var(--space-4);
+}
+
+.warmup-result__actions .quiz__restart {
+  margin-top: 0;
+}

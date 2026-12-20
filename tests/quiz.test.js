@@ -1,22 +1,26 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const core = require('../assets/js/quiz-core.js');
-const questions = require('../assets/js/quiz-data.js');
-const questionsII = require('../assets/js/quiz-data-2.js');
+const QUIZZES = [1, 2, 3, 4, 5, 6].map((n) => ({ n, questions: require(`../assets/js/quiz-data-${n}.js`) }));
+const questions = QUIZZES[0].questions;
 
-test('quiz data has fifteen valid questions', () => {
-  assert.equal(questions.length, 15);
-  assert.deepEqual(core.validateQuestions(questions), []);
-});
-
-test('Capitulum II quiz data has fifteen valid questions', () => {
-  assert.equal(questionsII.length, 15);
-  assert.deepEqual(core.validateQuestions(questionsII), []);
-});
+for (const { n, questions: quiz } of QUIZZES) {
+  test(`Capitulum ${n} quiz data has ten valid questions`, () => {
+    assert.equal(quiz.length, 10);
+    assert.deepEqual(core.validateQuestions(quiz), []);
+  });
+}
 
 test('each quiz spreads its correct answers over all four positions', () => {
-  for (const quiz of [questions, questionsII]) {
-    assert.deepEqual([...new Set(quiz.map((q) => q.answer))].sort(), [0, 1, 2, 3]);
+  for (const { n, questions: quiz } of QUIZZES) {
+    assert.deepEqual([...new Set(quiz.map((q) => q.answer))].sort(), [0, 1, 2, 3], `Capitulum ${n}`);
+  }
+});
+
+test('no quiz asks the same question twice', () => {
+  for (const { n, questions: quiz } of QUIZZES) {
+    const prompts = quiz.map((q) => q.prompt);
+    assert.equal(new Set(prompts).size, prompts.length, `Capitulum ${n}`);
   }
 });
 

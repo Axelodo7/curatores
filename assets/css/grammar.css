@@ -1,0 +1,653 @@
+/*
+  Chapter lessons: the grammar text, worked examples with each word's job labelled,
+  word lists, and the charts (endings, conjugations, SIDSPACE, question words).
+  Text sits on the cinnabar wall; examples and charts sit on night cards.
+*/
+
+:root {
+  /* What each labelled word does in an example. Gold is kept for the chapter's own case. */
+  --role-gold: var(--gold);
+  --role-sage: #a9c9b2;
+  --role-clay: #eeb08f;
+  --role-muted: rgb(246 236 220 / 0.68);
+}
+
+/* Marks the end of a tracked part (lesson.js); takes no space. */
+.track-end {
+  display: block;
+  height: 1px;
+  margin-top: -1px;
+}
+
+/* ---------- Lesson text ---------- */
+
+.lesson-flow > * + * {
+  margin-top: var(--space-4);
+}
+
+.lesson-flow > .lesson-h {
+  margin-top: var(--space-6);
+}
+
+.lesson-flow > .lesson-h:first-child {
+  margin-top: 0;
+}
+
+.lesson-flow > .track-end {
+  margin-top: -1px;
+}
+
+.lesson-h {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.lesson-h::before {
+  content: "";
+  flex: none;
+  width: 1.75rem;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+}
+
+.lesson-h i {
+  font-family: var(--font-text);
+}
+
+.lesson-text {
+  max-width: 62ch;
+  color: var(--on-wall-muted);
+}
+
+.lesson-text p + p {
+  margin-top: 0.85rem;
+}
+
+.lesson-text b,
+.lesson-text strong {
+  font-weight: 600;
+  color: var(--plaster);
+}
+
+/* ---------- Terms: short definitions in cards ---------- */
+
+.terms {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  align-items: start;
+  gap: 0.9rem;
+}
+
+.term {
+  padding: 1.2rem 1.35rem 1.3rem;
+  border: 1px solid rgb(246 236 220 / 0.08);
+  border-radius: var(--r-md);
+  background: linear-gradient(180deg, var(--night-2), var(--night));
+  box-shadow: var(--highlight), var(--shadow-sm);
+}
+
+.term__name {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+}
+
+.term__name i {
+  font-family: var(--font-text);
+}
+
+.term__def {
+  margin-top: 0.45rem;
+  color: var(--on-night-muted);
+}
+
+.term__def + .term__def {
+  margin-top: 0.6rem;
+}
+
+.term__def b {
+  font-weight: 600;
+  color: var(--plaster);
+}
+
+.term .wordlist {
+  margin-top: 0.85rem;
+}
+
+/* ---------- Word lists inside the lesson ---------- */
+
+.wordlist {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.wordlist li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.4rem 0.9rem;
+  border: 1px solid var(--rule-wall);
+  border-radius: var(--r-pill);
+  background: rgb(33 17 16 / 0.3);
+}
+
+.wordlist [lang="la"] {
+  font-size: var(--text-base);
+  font-style: italic;
+  color: var(--plaster);
+}
+
+.wordlist li > span:last-child {
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  color: var(--on-wall-muted);
+}
+
+.term .wordlist li {
+  border-color: var(--rule-night);
+  background: rgb(255 255 255 / 0.03);
+}
+
+/* ---------- Worked examples ---------- */
+
+.examples {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.ex {
+  padding: clamp(1.2rem, 0.8rem + 1.6vw, 1.75rem);
+}
+
+.ex__la {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 0.3rem 0.6rem;
+  font-size: clamp(1.5rem, 1.15rem + 1.3vw, 2.15rem);
+  font-style: italic;
+  line-height: 1.15;
+}
+
+/* One word with its job written under it. */
+.w {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.w__role {
+  margin-top: 0.35rem;
+  padding-top: 0.3rem;
+  border-top: 2px solid currentColor;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-style: normal;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.w--gold { color: var(--role-gold); }
+.w--sage { color: var(--role-sage); }
+.w--clay { color: var(--role-clay); }
+.w--muted { color: var(--role-muted); }
+
+/* The ending that shows the case. */
+.end {
+  color: var(--gold);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.16em;
+}
+
+.ex__en {
+  margin-top: 0.9rem;
+  font-size: var(--text-md);
+}
+
+.ex__note {
+  max-width: 62ch;
+  margin-top: 0.7rem;
+  padding-left: 0.85rem;
+  border-left: 2px solid rgb(227 176 75 / 0.5);
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--on-night-muted);
+}
+
+.ex__note i {
+  font-family: var(--font-text);
+  font-size: 1.1em;
+}
+
+/* A question with its answer. */
+.qa {
+  display: grid;
+  gap: 1.1rem;
+}
+
+.qa__line {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.25rem 0.9rem;
+  align-items: baseline;
+}
+
+.qa__tag {
+  display: grid;
+  place-items: center;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  color: var(--gold);
+  translate: 0 0.3rem;
+}
+
+.qa__line--q .qa__tag {
+  background: var(--gold);
+  color: var(--night);
+}
+
+.qa__la {
+  font-size: clamp(1.4rem, 1.1rem + 1.1vw, 1.95rem);
+  font-style: italic;
+  line-height: 1.2;
+}
+
+.qa__en {
+  grid-column: 2;
+  font-size: var(--text-md);
+  color: var(--on-night-muted);
+}
+
+.qa + .ex__note {
+  margin-top: 1.1rem;
+}
+
+/* ---------- Charts ---------- */
+
+.chart {
+  padding: clamp(1.25rem, 0.75rem + 2vw, 2rem);
+}
+
+.chart__title {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+}
+
+.chart__sub {
+  max-width: 56ch;
+  margin-top: 0.4rem;
+  color: var(--on-night-muted);
+}
+
+.chart__note {
+  max-width: 62ch;
+  margin-top: var(--space-3);
+  padding-left: 0.85rem;
+  border-left: 2px solid rgb(227 176 75 / 0.5);
+  color: var(--on-night-muted);
+}
+
+.chart__note + .chart__note {
+  margin-top: 0.6rem;
+}
+
+.chart__note i,
+.chart__sub i {
+  color: var(--plaster);
+}
+
+/* Endings (and conjugations): a row per declension, a column for each number. */
+.endings {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+}
+
+.endings th,
+.endings td {
+  padding: 0.9rem 0.75rem;
+  border-bottom: 1px solid var(--rule-night);
+  text-align: left;
+  vertical-align: top;
+}
+
+.endings th:first-child {
+  padding-left: 0;
+}
+
+.endings tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.endings thead th {
+  padding-block: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-night-muted);
+}
+
+.endings__row {
+  display: block;
+  font-family: var(--font-display);
+  font-size: var(--text-md);
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.endings__kind {
+  display: block;
+  margin-top: 0.2rem;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs);
+  font-weight: 500;
+  color: var(--on-night-muted);
+}
+
+.endings__kind i {
+  font-family: var(--font-text);
+  font-size: 1.1em;
+  color: var(--plaster);
+}
+
+.endings__end {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 1.25rem + 1.3vw, 2.25rem);
+  line-height: 1;
+  color: var(--gold);
+}
+
+.endings__eg {
+  display: block;
+  margin-top: 0.35rem;
+  font-size: var(--text-md);
+  font-style: italic;
+  color: var(--on-night-muted);
+}
+
+.endings__eg em {
+  font-style: inherit;
+  color: var(--gold);
+}
+
+/* Phones: each row becomes a heading over its two forms. */
+@media (max-width: 34rem) {
+  .endings thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .endings tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem 1rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid var(--rule-night);
+  }
+
+  .endings tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .endings th,
+  .endings td {
+    padding: 0;
+    border: 0;
+  }
+
+  .endings tbody th {
+    grid-column: 1 / -1;
+  }
+
+  .endings td::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 0.3rem;
+    font-family: var(--font-ui);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--on-night-muted);
+  }
+}
+
+/* SIDSPACE: the ablative prepositions, read down the first letters. */
+.sidspace {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.15rem var(--space-5);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 44rem) {
+  .sidspace {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: repeat(4, auto);
+    grid-auto-flow: column;
+  }
+}
+
+.sidspace li {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  align-items: center;
+  gap: 0 0.9rem;
+  padding-block: 0.6rem;
+  border-bottom: 1px solid var(--rule-night);
+}
+
+.sidspace__letter {
+  grid-row: span 2;
+  font-family: var(--font-display);
+  font-size: 2.6rem;
+  line-height: 1;
+  text-align: center;
+  color: var(--gold);
+}
+
+.sidspace__word {
+  font-size: var(--text-lg);
+  font-style: italic;
+  line-height: 1.1;
+}
+
+.sidspace__meaning {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--on-night-muted);
+}
+
+/* Each preposition at work. */
+.preps {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 21rem), 1fr));
+  gap: 0.9rem;
+}
+
+.prep {
+  padding: 1.25rem 1.4rem 1.4rem;
+}
+
+.prep__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.7rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--rule-night);
+}
+
+.prep__word {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  color: var(--gold);
+}
+
+.prep__meaning {
+  font-family: var(--font-ui);
+  font-size: var(--text-sm);
+  color: var(--on-night-muted);
+}
+
+.prep__ex + .prep__ex {
+  margin-top: 0.9rem;
+}
+
+.prep__ex:first-of-type {
+  margin-top: 0.9rem;
+}
+
+.prep .ex__la {
+  font-size: var(--text-lg);
+}
+
+.prep .w__role {
+  font-size: 0.625rem;
+}
+
+.prep .ex__en {
+  margin-top: 0.5rem;
+  font-size: var(--text-base);
+  color: var(--on-night-muted);
+}
+
+/* Question words: the word, what it means, and what it asks for. */
+.qtable {
+  width: 100%;
+  margin-top: var(--space-3);
+  border-collapse: collapse;
+}
+
+.qtable th,
+.qtable td {
+  padding: 0.85rem 0.75rem;
+  border-bottom: 1px solid var(--rule-night);
+  text-align: left;
+  vertical-align: top;
+}
+
+.qtable th:first-child {
+  padding-left: 0;
+}
+
+.qtable tbody tr:last-child > * {
+  border-bottom: 0;
+}
+
+.qtable thead th {
+  padding-block: 0.5rem;
+  font-family: var(--font-ui);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--on-night-muted);
+}
+
+.qtable tbody th {
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--gold);
+  white-space: nowrap;
+}
+
+.qtable__meaning {
+  font-size: var(--text-md);
+  font-style: italic;
+}
+
+.qtable__asks {
+  color: var(--on-night-muted);
+}
+
+.qtable .tag {
+  margin-top: 0.4rem;
+}
+
+/* The two answer words sit apart from the question words. */
+.qtable .is-answer th {
+  color: var(--role-sage);
+}
+
+.qtable tr:not(.is-answer) + .is-answer th,
+.qtable tr:not(.is-answer) + .is-answer td {
+  border-top: 1px dashed var(--rule-wall);
+}
+
+@media (max-width: 40rem) {
+  .qtable thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .qtable tr {
+    display: grid;
+    gap: 0.15rem;
+    padding-block: 0.9rem;
+    border-bottom: 1px solid var(--rule-night);
+  }
+
+  .qtable tbody tr:last-child {
+    border-bottom: 0;
+  }
+
+  .qtable th,
+  .qtable td,
+  .qtable tr:not(.is-answer) + .is-answer th,
+  .qtable tr:not(.is-answer) + .is-answer td {
+    padding: 0;
+    border: 0;
+  }
+
+  .qtable tr:not(.is-answer) + .is-answer {
+    border-top: 1px dashed var(--rule-wall);
+  }
+
+}
+
+/* Question and answer words inside a dialogue. */
+.qa__la .qword {
+  font-weight: inherit;
+  color: var(--gold);
+}
+
+.qa__la .aword {
+  font-weight: inherit;
+  color: var(--role-sage);
+}

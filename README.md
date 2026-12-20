@@ -10,17 +10,28 @@ Curatores is a static website built with plain HTML, CSS and JavaScript. There i
 
 | Page | What it does |
 | --- | --- |
-| `index.html` | Home. The Curatores scroll logo unrolls in the hero. Visitors can try the English-to-Latin word explorer, read the About section and the "four steps" overview, and see the chapter cards with their saved progress. |
-| `capitulum-1.html` | Chapter I, Fundamentals: vocabulary flashcards, a case explorer, etymology for medicine, law and paleontology, and a 15-question quiz. |
-| `capitulum-2.html` | Chapter II, Declensions: 28 flashcards (including the numbers one to ten), a declension chart, sample sentences, etymology for architecture, medicine, law and paleontology, and a 15-question quiz. |
+| `index.html` | Home. The Curatores scroll logo unrolls in the hero. Visitors can try the English-to-Latin word explorer, read the About section and the "four steps" overview, and see the six chapter cards with their saved progress. |
+| `capitulum-1.html` | Capitulum I: Introduction and the Nominative Case. Greetings and 18 flashcards, nouns, the nominative case, linking verbs, adjectives, and the nominative endings chart. |
+| `capitulum-2.html` | Capitulum II: The Accusative Case. 29 flashcards (family, transitive and intransitive verbs, the numbers one to ten), verbs and direct objects, a 3rd-person conjugation chart, and the accusative endings chart. |
+| `capitulum-3.html` | Capitulum III: The Genitive Case. Relation and possession, with the genitive endings chart. |
+| `capitulum-4.html` | Capitulum IV: The Ablative Case. The SIDSPACE chart of ablative prepositions, each preposition with examples, and the ablative endings chart. |
+| `capitulum-5.html` | Capitulum V: The Dative Case. The indirect object, with the dative endings chart. |
+| `capitulum-6.html` | Capitulum VI: Question Words. A chart of the question words (what each means and asks for), and worked questions and answers with *quis*, *num*, *nonne* and *cur*. |
+| `etymology.html` | Explore › Etymology: Latin in medicine, law, architecture and paleontology (44 terms). |
+| `worksheets.html` | Printable worksheets, one section per chapter. Each chapter shows a "coming soon" card until its files are added. |
+| `account.html` | Create an account (username, email, password), log in with a username or email, reset a forgotten password, and see the progress saved to the account. |
 | `contact.html` | The "Request a private consultation" form, with inline validation. Requests are emailed to ivcuratores@gmail.com. |
 | `team.html` | The Team: the founders, top contributors and contributors. |
 
 Other details:
 
-- **Progress:** saved in the visitor's browser (`localStorage`, one key per chapter: `curatores:capitulum-1`, `curatores:capitulum-2`). A part counts as done when every flashcard has been flipped, every case, declension and field opened, or the quiz finished. The quiz also keeps the best score. A chapter's parts are listed in `CHAPTERS` in `assets/js/progress.js`; the page says which chapter it is with `<body data-chapter="…">`, and each card on the home page with its own `data-chapter`.
+- **Header:** "Capitula" opens a dropdown of chapters I–VI, and "Explore" one with the Etymology page and its four fields. A mouse opens them by hovering; a click, a tap or Enter keeps one open until Escape or a click elsewhere. In the phone menu they open in place.
+- **Chapters:** every chapter has the same shape: a warm-up, the vocabulary flashcards, the lesson (the team's text, with each example's words labelled by their job), an endings chart for the 1st and 2nd declensions in that chapter's case, and a ten-question quiz. Capitulum VI has its question-word chart instead of flashcards and an endings chart.
+- **Warm-up quiz:** each chapter opens with the same questions as its final quiz. It never says which answers were right or wrong, only the score at the end, and that score is kept as the chapter's warm-up score. The final quiz then mentions how far the student has come.
+- **Progress:** saved in the visitor's browser (`localStorage`, one key per chapter: `curatores:v2:capitulum-1` and so on; the `v2` started with the six-chapter course, and progress from the old two chapters is cleared). A part counts as done when every flashcard has been flipped, the reader has scrolled to the end of the lesson or chart (`data-track-read`), or the quiz is finished. The quiz also keeps the best score and the warm-up score. A chapter's parts are listed in `CHAPTERS` in `assets/js/progress.js`; the page says which chapter it is with `<body data-chapter="…">`, and each card on the home page with its own `data-chapter`.
+- **Accounts:** a signed-in student's progress is also saved to their account, so it follows them to any device (see [Accounts](#accounts)). Logging out clears the browser's copy, so the next person on a shared computer starts clean.
 - **Accessibility:**
-  - Everything works from the keyboard, and the tab widgets use arrow keys.
+  - Everything works from the keyboard, including the header dropdowns.
   - `prefers-reduced-motion` gets a still version.
   - Lighthouse scores 100 for accessibility.
 - **Page transitions:** Chromium browsers fade between pages using cross-document view transitions. Other browsers navigate normally.
@@ -32,7 +43,7 @@ Node 22 or newer is needed for the tools and tests. The site itself needs nothin
 ```bash
 npm install          # dev tools only (puppeteer-core for screenshots)
 npm run serve        # http://127.0.0.1:4190
-npm test             # unit tests (quiz logic, form rules, progress store, chapter pages)
+npm test             # unit tests (quiz logic, form and account rules, progress store, log-in function, pages)
 ```
 
 You can also open `index.html` directly in a browser.
@@ -44,11 +55,12 @@ You can also open `index.html` directly in a browser.
 ```bash
 npm run shoot -- pages --out .shots                              # every page, all widths
 npm run shoot -- quiz --out .shots                               # plays through the quiz
-npm run shoot -- quiz --page capitulum-2.html --out .shots       # the same for Chapter II
+npm run shoot -- quiz --page capitulum-4.html --out .shots       # the same for another chapter
+npm run shoot -- nav --out .shots                                # the header dropdowns: hover, click, Escape
 npm run shoot -- pages --url https://ivcuratores.org/ --out .shots       # check the live site
 ```
 
-Other modes are `hero`, `explore`, `lesson`, `contact`, `menu` and `all`. If Chrome isn't in the default location, set `CHROME_PATH`.
+Other modes are `hero`, `explore`, `lesson`, `contact`, `menu`, `nav` and `all`. If Chrome isn't in the default location, set `CHROME_PATH`.
 
 ## Deploying
 
@@ -59,6 +71,43 @@ vercel deploy --prod --yes
 ```
 
 `.vercelignore` keeps the dev files out of the deployment (`node_modules`, `tools`, `tests`, `package*.json`, this README). Pushing to GitHub does **not** deploy.
+
+## Accounts
+
+Accounts run on [Supabase](https://supabase.com) (free tier). Supabase keeps each account's email and a hashed password; the database adds a username and the progress for each chapter, and row-level security lets each person read and write only their own rows.
+
+- **Sign-up** asks for a username (3 to 20 letters, numbers or underscores), any email address, and a password of 8 to 72 characters. Supabase emails a link to confirm the address.
+- **Security headers** for every page are set in `vercel.json`, and `/api/login` answers are never cached.
+- **Log-in** takes a username or an email. An email goes straight from the browser to Supabase. A username goes through `/api/login` (`api/login.js`), which looks the email up with the secret key and hands back only the session, so nobody's email ever reaches the browser.
+- **Progress** (`assets/js/account.js`): after sign-in, the browser's copy and the account's copy are merged (parts done are combined, the best score is kept), and each new part or score is saved within a second.
+- The Supabase library (`assets/js/vendor/supabase-2.119.0.min.js`, MIT licence) is fetched only for someone signed in or on the account page.
+
+While `assets/js/supabase-config.js` is empty, accounts are off: the account page says they're opening soon, and the rest of the site works as before.
+
+### One-time setup
+
+1. Create a free project at [supabase.com](https://supabase.com) (name it `curatores`, pick the region nearest your students, and keep the database password somewhere safe).
+2. **SQL Editor → New query:** paste all of `supabase/schema.sql` and click **Run**. Then do the same with `supabase/purge-unconfirmed.sql`, which deletes sign-ups that never confirm their email after a day, so nobody can hold someone else's email or a username. If it says `pg_cron` is missing, turn it on under **Database → Extensions** first.
+3. **Authentication → Sign In / Providers:**
+   - Email: keep **Confirm email**, **Secure email change** and **Secure password change** on, and set the minimum password length to 8.
+   - Leave every other sign-in method off, including anonymous sign-ins. New accounts need a username, which only the site's form sends.
+   - Leave CAPTCHA off: the forms don't send one yet.
+4. **Authentication → URL Configuration:** set the Site URL to `https://ivcuratores.org`, and list exactly these Redirect URLs: `https://ivcuratores.org/account.html` and `https://www.ivcuratores.org/account.html`. Don't add a `*.vercel.app` wildcard: anyone can register a matching name and catch password-reset links. To try accounts locally, add `http://127.0.0.1:4190/account.html` for the session and remove it afterwards.
+5. **Authentication → Emails → SMTP Settings:** turn on custom SMTP. Supabase's built-in sender only delivers to the project's own team members. Host `smtp.resend.com`, port `465`, username `resend`, password a Resend API key with sending access to ivcuratores.org, sender `accounts@ivcuratores.org`, sender name `Curatores`.
+6. **Authentication → Rate Limits:** size them for a whole class behind one school's internet address, for example 100 sign-ins and sign-ups per 5 minutes. Username log-ins reach Supabase from Vercel's servers; `/api/login` passes each student's own address along in `Sb-Forwarded-For`, which Supabase uses once the project setting `security_sb_forwarded_for_enabled` is on (Supabase Management API). Until then, those log-ins share one limit.
+7. **Authentication → Sessions:** turn on **Detect and revoke potentially compromised refresh tokens**.
+8. **Project Settings → API Keys:** copy the Project URL and the **publishable** key (`sb_publishable_…`) into `assets/js/supabase-config.js`. Both are public by design.
+9. Add three environment variables to the Vercel project, for **Production only**: `SUPABASE_URL` (the Project URL), `SUPABASE_ANON_KEY` (the publishable key) and `SUPABASE_SERVICE_ROLE_KEY` (the **secret** key, `sb_secret_…`, marked Sensitive). The secret key goes only here, never in the code. Production only, so preview deployments can't touch the live accounts.
+10. Redeploy with `vercel deploy --prod --yes`.
+
+To try accounts locally, start the server with the three variables set, for example `SUPABASE_URL=… SUPABASE_ANON_KEY=… SUPABASE_SERVICE_ROLE_KEY=… npm run serve`, and fill in `supabase-config.js`.
+
+### Looking after accounts
+
+- **Shared computers:** a log-in lasts until the browser closes unless the student ticks "Keep me logged in". Logging out clears that browser's progress. Progress left in a browser by someone else is only added to an account made in the last two hours; an older account gets its own progress instead.
+- **The same email signed up twice:** Supabase keeps the first sign-up's password. When the confirmation link reaches the real owner long after that first sign-up, the account page makes them choose a new password before going on.
+- **Deleting an account:** Supabase dashboard → **Authentication → Users**, then delete the user. Its profile and progress go with it.
+- **Changing a username:** usernames can't be changed from the site. Edit the `profiles` row in **Table Editor** if needed.
 
 ## The contact form
 
@@ -104,33 +153,38 @@ Until the key is set, FormSubmit carries the requests. The first request makes F
 
 | To change | Edit |
 | --- | --- |
-| Vocabulary cards, cases, declensions, sentences, etymology entries | `capitulum-1.html` or `capitulum-2.html` (plain HTML). If you add or remove flashcards, update the "28 words" fact and the "of 28 cards seen" count; `npm test` checks both. |
-| Quiz questions | `assets/js/quiz-data.js` (Chapter I) or `assets/js/quiz-data-2.js` (Chapter II). Wrap Latin in `*asterisks*` to italicise it; `answer` is the index of the correct option. `npm test` checks every question. |
+| Vocabulary cards, lesson text, examples, endings charts | `capitulum-1.html` … `capitulum-6.html` (plain HTML). If you add or remove flashcards, update the "N words" fact and the "of N cards seen" count; `npm test` checks both. In an example, a word with its job written under it is a `<span class="w w--gold">` (gold for the chapter's own case; `sage`, `clay` and `muted` for the rest), and `<span class="end">` marks an ending. |
+| Etymology entries | `etymology.html`: copy a root card into a field's list and update the "44 terms" fact; `npm test` checks the count. |
+| Quiz questions | `assets/js/quiz-data-1.js` … `quiz-data-6.js`, one per chapter. Wrap Latin in `*asterisks*` to italicise it; `answer` is the index of the correct option. `npm test` checks every question, and that each quiz uses all four answer positions. |
+| Chapter titles and parts | `CHAPTERS` in `assets/js/progress.js` (numeral, topic, parts, number of quiz questions). The header dropdown reads the titles from there, so run `node tools/partials.mjs` after changing one, and update the page's `<title>` and heading to match; `npm test` checks they agree. |
 | Word explorer pairs (home page) | `PAIRS` in `assets/js/explore.js` |
+| Header links, dropdowns and mobile menu | `LINKS` (and `FIELDS` for the Explore dropdown) in `tools/partials.mjs`, then run `node tools/partials.mjs`; it writes every page's header and menu and marks the current page |
 | Footer and icon sprite | `tools/partials/footer.html` and `tools/partials/sprite.html`, then run `node tools/partials.mjs` to copy them into every page |
+| Worksheets | Put the file in `assets/worksheets/` and copy the commented card at the top of `worksheets.html` into that chapter's list, removing its "coming soon" card. `npm test` checks every download link points to a file that exists. |
 | Colours, type sizes, spacing | `assets/css/tokens.css` |
 | Team members | `team.html`: replace the role, name and introduction in each card, or copy a `<li class="member card">` block to add someone. Add contributors as `<li>Name</li>` in the empty `<ul class="contributors">`; the placeholder note hides itself once names are listed. |
 | Team photos | Put the image in `assets/img/team/` (portrait, about 800px wide) and replace the card's `<span class="member__initial">` line with `<img src="assets/img/team/photo.jpg" alt="Portrait of Name" loading="lazy">` |
 
-The header and mobile menu are repeated in each page. Change them in all five files.
-
-Capitula III and IV are shown as "In preparation" until their content is written.
-
 ## Project layout
 
 ```
-index.html, capitulum-1.html, capitulum-2.html, contact.html, team.html
+index.html, capitulum-1.html … capitulum-6.html, etymology.html, worksheets.html, contact.html, team.html, account.html
 assets/
-  css/     tokens, base, components, motion, plus one stylesheet per page and fonts.css
-  js/      site.js (header, menu, scroll reveals), explore.js, lesson.js, flashcards.js,
-           quiz.js + quiz-core.js + quiz-data.js / quiz-data-2.js, progress.js, contact.js + form-rules.js
+  css/     tokens, base, components, nav (header and dropdowns), motion, lesson + grammar (chapters),
+           plus one stylesheet per page and fonts.css
+  js/      site.js (header, dropdowns, menu, scroll reveals), explore.js, lesson.js, flashcards.js,
+           quiz.js + quiz-core.js + quiz-data-1.js … quiz-data-6.js, progress.js, contact.js + form-rules.js,
+           account.js + account-page.js + account-rules.js + supabase-config.js, vendor/ (supabase-js)
   fonts/   self-hosted woff2 files
   img/     logo (1x and 2x WebP), favicon, email/logo.png (PNG for email clients)
 tests/     node --test unit tests
 tools/     serve.mjs (local server + /api), shoot.mjs (screenshots), email-preview.mjs,
            partials.mjs (+ partials/)
-api/       consultation.js: Vercel function that emails consultation requests
-lib/       consultation-email.js: the themed email template
+api/       consultation.js: emails consultation requests; login.js: signs in with a username
+supabase/  schema.sql (the accounts database) and purge-unconfirmed.sql (hourly clean-up),
+           run once in the Supabase SQL Editor (not deployed)
+vercel.json  security headers for every page
+lib/       consultation-email.js: the themed email template; allowed-origin.js: which sites may call /api
 ```
 
 ## Credits
@@ -138,3 +192,4 @@ lib/       consultation-email.js: the themed email template
 - **Logo:** the Curatores hand-drawn scroll.
 - **Fonts:** Marcellus (display), EB Garamond (text) and Hanken Grotesk (interface), all under the SIL Open Font License and self-hosted. Licence texts are in `assets/licenses/OFL-*.txt`.
 - **Icons:** [Lucide](https://lucide.dev), ISC License. The licence text is in `assets/licenses/LICENSE-lucide.txt`.
+- **Accounts library:** [supabase-js](https://github.com/supabase/supabase-js) 2.119.0, MIT License. The licence text is in `assets/licenses/LICENSE-supabase-js.txt`.

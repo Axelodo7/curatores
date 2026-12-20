@@ -1,4 +1,4 @@
-// Visual check: node tools/shoot.mjs <pages|hero|quiz|contact|all> [--out dir] [--url base] [--page chapter.html]
+// Visual check: node tools/shoot.mjs <pages|hero|explore|lesson|quiz|contact|menu|nav|all> [--out dir] [--url base] [--page chapter.html]
 // Needs the dev server (npm run serve) and puppeteer-core with the system Chrome.
 import puppeteer from 'puppeteer-core';
 import { mkdir } from 'node:fs/promises';
@@ -19,7 +19,8 @@ const VIEWPORTS = {
   mobile: { width: 390, height: 844, isMobile: true, hasTouch: true, deviceScaleFactor: 2 },
   small: { width: 320, height: 640, isMobile: true, hasTouch: true }
 };
-const PAGES = ['index.html', 'capitulum-1.html', 'capitulum-2.html', 'contact.html', 'team.html'];
+const CHAPTERS = [1, 2, 3, 4, 5, 6].map((n) => `capitulum-${n}.html`);
+const PAGES = ['index.html', ...CHAPTERS, 'etymology.html', 'worksheets.html', 'contact.html', 'team.html', 'account.html'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const problems = [];
 
@@ -109,8 +110,10 @@ async function shootExplore(browser) {
 
 async function shootLesson(browser) {
   const page = await open(browser, 'capitulum-1.html', VIEWPORTS.desktop);
-  await page.evaluate(() => localStorage.clear());
+  // progress saved by the first edition of the course is removed on the next visit
+  await page.evaluate(() => { localStorage.clear(); localStorage.setItem('curatores:capitulum-1', '{"parts":{"cases":true},"quizBest":14}'); });
   await page.reload({ waitUntil: 'networkidle0' });
+  if (await page.evaluate(() => localStorage.getItem('curatores:capitulum-1')) !== null) problems.push('lesson: the old progress key was not removed');
   await page.evaluate(() => document.querySelector('#vocabulary').scrollIntoView({ behavior: 'instant' }));
   await sleep(1200);
   const cards = await page.$$('.flashcard');
@@ -120,24 +123,19 @@ async function shootLesson(browser) {
   await (await page.$('#vocabulary')).screenshot({ path: join(OUT, 'lesson-vocab.png') });
   await page.click('[data-flip-all]');
   await sleep(1500);
-  await page.evaluate(() => document.querySelector('#cases').scrollIntoView({ behavior: 'instant' }));
-  await sleep(1000);
-  for (let i = 1; i < 7; i++) {
-    await page.click(`#cases [role="tab"]:nth-of-type(${i + 1})`);
-    await sleep(120);
-  }
-  await page.click('#case-tab-acc');
-  await sleep(1100);
-  await (await page.$('#cases')).screenshot({ path: join(OUT, 'lesson-cases.png') });
-  await page.evaluate(() => document.querySelector('#etymology').scrollIntoView({ behavior: 'instant' }));
-  await sleep(1000);
-  await page.click('#tab-law');
-  await sleep(300);
-  await page.click('#tab-paleontology');
+  // read the lesson and the chart to the end, a screen at a time
+  await page.evaluate(async () => {
+    const end = document.querySelector('#endings').getBoundingClientRect().bottom + window.scrollY;
+    for (let y = document.querySelector('#lesson').offsetTop; y < end; y += window.innerHeight * 0.6) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 150));
+    }
+  });
   await sleep(1200);
-  await (await page.$('#etymology')).screenshot({ path: join(OUT, 'lesson-etymology.png') });
+  await (await page.$('#lesson')).screenshot({ path: join(OUT, 'lesson-grammar.png') });
+  await (await page.$('#endings')).screenshot({ path: join(OUT, 'lesson-endings.png') });
   const progress = await page.evaluate(() => JSON.stringify(window.CuratoresProgress.get()));
-  process.stdout.write(`progress after vocab/cases/etymology: ${progress}\n`);
+  process.stdout.write(`progress after vocabulary, lesson and endings: ${progress}\n`);
   await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   await sleep(1400);
   await page.screenshot({ path: join(OUT, 'lesson-hero.png') });
@@ -148,15 +146,15 @@ async function shootQuiz(browser) {
   const page = await open(browser, QUIZ_PAGE, VIEWPORTS.desktop);
   await page.evaluate(() => document.querySelector('#quiz').scrollIntoView());
   await sleep(1400);
-  const quiz = await page.$('[data-quiz]');
+  const quiz = await page.$('#final-quiz'); // the end-of-chapter quiz, not the warm-up above it
   await quiz.screenshot({ path: join(OUT, 'quiz-start.png') });
   const answers = await page.evaluate(() => window.CURATORES_QUIZ.map((q) => q.answer));
   // Question 1: pick a wrong option to see the error state.
-  await page.click(`.option[data-choice="${(answers[0] + 1) % 4}"]`);
+  await page.click(`#final-quiz .option[data-choice="${(answers[0] + 1) % 4}"]`);
   await sleep(700);
   await quiz.screenshot({ path: join(OUT, 'quiz-wrong.png') });
   for (let i = 1; i < answers.length; i++) {
-    await page.click('.quiz__actions .btn');
+    await page.click('#final-quiz .quiz__actions .btn');
     await sleep(750);
     // Miss question 9 too, answer the rest by keyboard.
     const choice = i === 8 ? (answers[i] + 1) % 4 : answers[i];
@@ -164,10 +162,10 @@ async function shootQuiz(browser) {
     await sleep(150);
     if (i === 1) await quiz.screenshot({ path: join(OUT, 'quiz-right.png') });
   }
-  await page.click('.quiz__actions .btn');
+  await page.click('#final-quiz .quiz__actions .btn');
   await sleep(2200);
   await quiz.screenshot({ path: join(OUT, 'quiz-result.png') });
-  const result = await page.evaluate(() => document.querySelector('.quiz__honor').textContent + ' / ' + document.querySelector('.quiz__total').textContent);
+  const result = await page.evaluate(() => document.querySelector('#final-quiz .quiz__honor').textContent + ' / ' + document.querySelector('#final-quiz .quiz__total').textContent);
   process.stdout.write(`quiz result: ${result}\n`);
   await page.close();
 }
@@ -246,11 +244,84 @@ async function shootContact(browser) {
 }
 
 async function shootMenu(browser) {
-  const page = await open(browser, 'index.html', VIEWPORTS.mobile);
+  const page = await open(browser, 'capitulum-3.html', VIEWPORTS.mobile);
   await sleep(1200);
   await page.click('[data-menu-button]');
   await sleep(900);
   await page.screenshot({ path: join(OUT, 'menu-mobile.png') });
+  await page.click('.menu__drop:not([open]) summary');
+  await sleep(500);
+  await page.screenshot({ path: join(OUT, 'menu-mobile-explore.png') });
+  await page.close();
+}
+
+// The header dropdowns: hover opens them, a click pins one, Escape closes it. Each step is checked.
+async function shootNav(browser) {
+  const page = await open(browser, 'capitulum-2.html', VIEWPORTS.desktop);
+  await sleep(1500);
+  const openStates = () => page.evaluate(() => [...document.querySelectorAll('[data-nav-drop]')].map((d) => d.classList.contains('is-open')).join(','));
+  const expect = async (step, want) => {
+    const got = await openStates();
+    if (got !== want) problems.push(`nav: ${step}: expected open=${want}, got ${got}`);
+  };
+
+  await page.hover('[aria-controls="nav-capitula"]');
+  await sleep(450);
+  await page.screenshot({ path: join(OUT, 'nav-capitula.png'), clip: { x: 0, y: 0, width: 1440, height: 620 } });
+  await expect('hover Capitula', 'true,false');
+  await page.hover('[aria-controls="nav-explore"]');
+  await sleep(450);
+  await page.screenshot({ path: join(OUT, 'nav-explore.png'), clip: { x: 0, y: 0, width: 1440, height: 520 } });
+  await expect('move to Explore', 'false,true');
+  await page.mouse.move(700, 800);
+  await sleep(600);
+  await expect('pointer away', 'false,false');
+
+  // a closed panel cannot be clicked through
+  const linkBox = await page.evaluate(() => {
+    const r = document.querySelector('#nav-capitula a').getBoundingClientRect();
+    return { x: r.x + r.width / 2, y: r.y + r.height / 2 };
+  });
+  const under = await page.evaluate(({ x, y }) => Boolean(document.elementFromPoint(x, y).closest('.nav-drop__panel')), linkBox);
+  if (under) problems.push('nav: a closed panel still takes clicks');
+
+  // Escape closes a dropdown opened by hovering, with focus elsewhere
+  await page.hover('[aria-controls="nav-capitula"]');
+  await sleep(400);
+  await page.keyboard.press('Escape');
+  await sleep(300);
+  await expect('Escape after hover', 'false,false');
+
+  // tabbing into a hover-opened panel keeps it open when the pointer leaves
+  await page.mouse.move(700, 800);
+  await sleep(400);
+  await page.hover('[aria-controls="nav-capitula"]');
+  await sleep(400);
+  await page.focus('#nav-capitula a');
+  await page.mouse.move(700, 800);
+  await sleep(600);
+  await expect('focus inside, pointer away', 'true,false');
+  const focusInside = await page.evaluate(() => Boolean(document.activeElement.closest('#nav-capitula')));
+  if (!focusInside) problems.push('nav: focus lost when the pointer left');
+  await page.keyboard.press('Escape');
+  await sleep(300);
+  await expect('Escape with focus inside', 'false,false');
+  const back = await page.evaluate(() => document.activeElement.getAttribute('aria-controls'));
+  if (back !== 'nav-capitula') problems.push(`nav: Escape left focus on ${back}`);
+
+  // Enter pins it; scrolling the header away closes it
+  await page.keyboard.press('Enter');
+  await sleep(300);
+  await expect('Enter', 'true,false');
+  await page.evaluate(async () => {
+    for (const y of [200, 500, 900]) {
+      window.scrollTo({ top: y, behavior: 'instant' });
+      await new Promise((r) => setTimeout(r, 200));
+    }
+  });
+  await sleep(300);
+  await expect('header scrolled away', 'false,false');
+  process.stdout.write('nav: hover, switch, leave, click-through, Escape, focus and scroll checked\n');
   await page.close();
 }
 
@@ -264,6 +335,7 @@ try {
   if (MODE === 'quiz' || MODE === 'all') await shootQuiz(browser);
   if (MODE === 'contact' || MODE === 'all') await shootContact(browser);
   if (MODE === 'menu' || MODE === 'all') await shootMenu(browser);
+  if (MODE === 'nav' || MODE === 'all') await shootNav(browser);
 } finally {
   await browser.close();
 }

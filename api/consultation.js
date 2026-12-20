@@ -10,12 +10,12 @@
 
 const { normalize, validateContact } = require('../assets/js/form-rules.js');
 const { renderConsultationEmail } = require('../lib/consultation-email.js');
+const { ALLOWED_ORIGIN } = require('../lib/allowed-origin.js');
 
 const TO = 'ivcuratores@gmail.com';
 // Needs ivcuratores.org verified in the Resend account that owns RESEND_API_KEY; the address needs no mailbox.
 const FROM = 'Curatores website <consultations@ivcuratores.org>';
 const RESEND_URL = 'https://api.resend.com/emails';
-const ALLOWED_ORIGIN = /^(https:\/\/(www\.)?ivcuratores\.org|https:\/\/curatores(-[a-z0-9-]+)?\.vercel\.app|http:\/\/(127\.0\.0\.1|localhost)(:\d+)?)$/;
 const RATE_LIMIT = Object.freeze({ max: 5, windowMs: 10 * 60 * 1000, trackedIps: 1000 });
 
 function parseBody(body) {
